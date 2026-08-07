@@ -14,9 +14,8 @@
   *{box-sizing:border-box; margin:0; padding:0;}
   html{scroll-behavior:smooth;}
   body{font-family:"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif; background:var(--bg); color:var(--ink); line-height:1.6;}
-  .wrap{max-width:1080px; margin:0 auto; padding:0 20px;}
+  .wrap{max-width:1120px; margin:0 auto; padding:0 20px;}
 
-  /* ===== header ===== */
   .site-header{position:sticky; top:0; z-index:50; background:rgba(11,31,58,.96); backdrop-filter:blur(6px); color:#fff;}
   .site-header .wrap{display:flex; align-items:center; justify-content:space-between; height:60px;}
   .logo{display:flex; align-items:center; gap:10px; font-weight:700; font-size:17px; letter-spacing:.5px;}
@@ -26,23 +25,21 @@
   .nav-btns button{background:transparent; border:1px solid rgba(255,255,255,.35); color:#fff; padding:6px 14px; border-radius:8px; font-size:13px; cursor:pointer;}
   .nav-btns button:hover{background:rgba(255,255,255,.12);}
 
-  /* ===== hero ===== */
-  .hero{background:linear-gradient(160deg,var(--navy) 0%,var(--navy2) 60%,#1a4180 100%); color:#fff; padding:64px 0 56px;}
+  .hero{background:linear-gradient(160deg,var(--navy) 0%,var(--navy2) 60%,#1a4180 100%); color:#fff; padding:60px 0 52px;}
   .hero h1{font-size:34px; line-height:1.3; margin-bottom:14px;}
   .hero h1 em{font-style:normal; color:var(--gold);}
-  .hero p.sub{max-width:640px; font-size:15px; opacity:.85; margin-bottom:24px;}
+  .hero p.sub{max-width:680px; font-size:15px; opacity:.85; margin-bottom:24px;}
   .chips{display:flex; flex-wrap:wrap; gap:10px; margin-bottom:28px;}
   .chip{background:rgba(255,255,255,.1); border:1px solid rgba(255,255,255,.22); padding:6px 14px; border-radius:999px; font-size:13px;}
   .cta{display:inline-block; background:linear-gradient(135deg,var(--gold),#e0b83f); color:var(--navy); font-weight:700; font-size:16px; padding:13px 34px; border:none; border-radius:10px; cursor:pointer; box-shadow:0 6px 18px rgba(201,162,39,.35);}
   .cta:hover{transform:translateY(-1px); box-shadow:0 9px 22px rgba(201,162,39,.45);}
-  .hero .note{margin-top:18px; font-size:12px; opacity:.6;}
+  .hero .note{margin-top:18px; font-size:12px; opacity:.65;}
 
-  /* ===== sections ===== */
   section{padding:52px 0 8px;}
   .sec-title{font-size:24px; font-weight:700; margin-bottom:6px;}
   .sec-sub{color:var(--muted); font-size:14px; margin-bottom:24px;}
+  .data-src{display:inline-block; background:#eef4fd; border:1px solid #cfe0f5; color:var(--match); border-radius:8px; padding:4px 12px; font-size:12px; margin-bottom:18px;}
 
-  /* ===== form ===== */
   .form-card{background:var(--card); border:1px solid var(--line); border-radius:var(--radius); padding:28px; box-shadow:0 4px 20px rgba(16,35,61,.06);}
   .form-grid{display:grid; grid-template-columns:1fr 1fr; gap:18px 26px;}
   .field label{display:block; font-weight:600; font-size:14px; margin-bottom:6px;}
@@ -63,7 +60,6 @@
   .btn-ghost:hover{border-color:var(--muted); color:var(--ink);}
   .restored-tip{font-size:13px; color:var(--safe); display:none;}
 
-  /* ===== results ===== */
   #resultSection{display:none;}
   .summary{display:grid; grid-template-columns:repeat(4,1fr); gap:14px; margin-bottom:22px;}
   .stat{background:var(--card); border:1px solid var(--line); border-radius:var(--radius); padding:16px 18px;}
@@ -81,10 +77,11 @@
   .cards{display:grid; grid-template-columns:repeat(2,1fr); gap:16px;}
   .school-card{background:var(--card); border:1px solid var(--line); border-radius:var(--radius); padding:18px 20px; display:flex; flex-direction:column; gap:10px;}
   .sc-head{display:flex; align-items:flex-start; justify-content:space-between; gap:10px;}
-  .sc-name{font-size:17px; font-weight:700;}
+  .sc-name{font-size:16px; font-weight:700;}
   .sc-name small{display:block; font-weight:400; color:var(--muted); font-size:12px; margin-top:2px;}
   .tier-badge{flex-shrink:0; font-size:12px; font-weight:700; color:#fff; padding:4px 12px; border-radius:999px; white-space:nowrap;}
   .tier-badge.reach{background:var(--reach);} .tier-badge.match{background:var(--match);} .tier-badge.safe{background:var(--safe);}
+  .tier-badge.none{background:#98a4b3;}
   .prob-row{display:flex; align-items:center; gap:10px; font-size:12px; color:var(--muted);}
   .prob-bar{flex:1; height:8px; background:#edf1f6; border-radius:99px; overflow:hidden;}
   .prob-bar i{display:block; height:100%; border-radius:99px;}
@@ -97,25 +94,54 @@
   .tag{font-size:11px; padding:3px 9px; border-radius:6px; background:#eef2f7; color:var(--muted);}
   .tag.major{background:var(--gold-soft); color:#8a6d14; font-weight:600;}
   .tag.over{background:#fdeee0; color:var(--warn);}
+  .sc-actions{display:flex; gap:8px;}
+  .btn-cmp{background:#eef4fd; color:var(--match); border:1px solid #cfe0f5; padding:6px 14px; border-radius:8px; font-size:12px; font-weight:600; cursor:pointer;}
+  .btn-cmp:hover{background:#dcebfb;}
+  .btn-cmp.added{background:#e8f6ee; color:var(--safe); border-color:#bfe5cf;}
   .empty{display:none; background:var(--card); border:1px dashed #c8d2df; border-radius:var(--radius); padding:40px; text-align:center; color:var(--muted);}
   .empty button{margin-top:12px; background:var(--navy); color:#fff; border:none; padding:9px 22px; border-radius:8px; cursor:pointer;}
 
-  /* ===== method ===== */
+  /* ===== 对比 ===== */
+  .cmp-head{display:flex; flex-wrap:wrap; gap:14px; align-items:center; margin-bottom:16px;}
+  .cmp-search{position:relative; flex:1; min-width:260px;}
+  .cmp-search input{width:100%; padding:11px 14px; border:1px solid #ccd5e0; border-radius:10px; font-size:14px; background:#fff;}
+  .cmp-drop{position:absolute; top:calc(100% + 6px); left:0; right:0; background:#fff; border:1px solid var(--line); border-radius:10px; box-shadow:0 10px 30px rgba(16,35,61,.15); z-index:30; display:none; max-height:300px; overflow:auto;}
+  .cmp-drop button{display:flex; justify-content:space-between; gap:10px; width:100%; padding:10px 14px; border:none; background:none; font-size:13px; cursor:pointer; text-align:left;}
+  .cmp-drop button:hover{background:#f2f6fb;}
+  .cmp-drop button b{color:var(--ink);}
+  .cmp-drop button span{color:var(--muted);}
+  .cmp-slots{display:flex; gap:12px; flex-wrap:wrap; margin-bottom:18px;}
+  .slot{position:relative; background:var(--card); border:1px solid var(--line); border-radius:12px; padding:12px 18px; min-width:220px;}
+  .slot .t{font-size:11px; color:var(--gold); font-weight:700;}
+  .slot .n{font-weight:700; font-size:15px;}
+  .slot .m{font-size:12px; color:var(--muted);}
+  .slot .x{position:absolute; top:8px; right:10px; border:none; background:none; color:#9aa7b6; font-size:16px; cursor:pointer;}
+  .slot .x:hover{color:var(--reach);}
+  .cmp-table-wrap{background:var(--card); border:1px solid var(--line); border-radius:var(--radius); overflow-x:auto;}
+  table.cmp{border-collapse:collapse; width:100%; min-width:680px; font-size:13px;}
+  table.cmp th, table.cmp td{padding:11px 14px; border-bottom:1px solid #eef1f5; text-align:left; vertical-align:top;}
+  table.cmp thead th{background:#f8fafc; font-size:14px;}
+  table.cmp thead th small{display:block; font-weight:400; color:var(--muted); font-size:11px;}
+  table.cmp td.rowlbl{color:var(--muted); width:170px; background:#fbfcfe; white-space:nowrap;}
+  table.cmp td b.best{color:var(--safe);}
+  .cmp-hint{color:var(--muted); font-size:13px; background:var(--card); border:1px dashed #c8d2df; border-radius:var(--radius); padding:26px; text-align:center;}
+
   .method-grid{display:grid; grid-template-columns:1fr 1fr; gap:16px;}
   .m-card{background:var(--card); border:1px solid var(--line); border-radius:var(--radius); padding:22px;}
   .m-card h3{font-size:16px; margin-bottom:10px;}
   .m-card p, .m-card li{font-size:13px; color:var(--muted); line-height:1.8;}
   .m-card ul{padding-left:18px;}
   .formula{background:#0e2545; color:#dce7f5; border-radius:8px; padding:12px 14px; font-family:Consolas,monospace; font-size:12.5px; margin:8px 0; overflow-x:auto;}
-  .src-list a{color:var(--match); text-decoration:none; word-break:break-all;}
   .roadmap{margin-top:16px; display:grid; grid-template-columns:repeat(3,1fr); gap:12px;}
   .rm{background:#eef4fd; border-radius:10px; padding:14px; font-size:12.5px; color:var(--navy);}
   .rm b{display:block; margin-bottom:4px; font-size:13px;}
 
+  #toast{position:fixed; bottom:28px; left:50%; transform:translateX(-50%) translateY(20px); background:var(--navy); color:#fff; padding:10px 22px; border-radius:999px; font-size:13px; opacity:0; pointer-events:none; transition:all .25s; z-index:99;}
+  #toast.show{opacity:1; transform:translateX(-50%) translateY(0);}
+
   footer{margin-top:56px; background:var(--navy); color:rgba(255,255,255,.75); padding:28px 0; font-size:12.5px;}
   footer .wrap{display:flex; justify-content:space-between; gap:20px; flex-wrap:wrap;}
 
-  /* ===== print report ===== */
   #printReport{display:none;}
   @media print{
     body > *:not(#printReport){display:none !important;}
@@ -143,9 +169,10 @@
 
 <header class="site-header">
   <div class="wrap">
-    <div class="logo"><span class="mark">稳</span>冲稳保 · ROI<small>美本选校诊断器 MVP</small></div>
+    <div class="logo"><span class="mark">稳</span>冲稳保 · ROI<small>美本选校诊断器</small></div>
     <div class="nav-btns">
       <button type="button" onclick="document.getElementById('formSection').scrollIntoView()">开始测评</button>
+      <button type="button" onclick="document.getElementById('compareSection').scrollIntoView()">学校对比</button>
       <button type="button" onclick="document.getElementById('methodSection').scrollIntoView()">算法与数据</button>
     </div>
   </div>
@@ -154,21 +181,21 @@
 <div class="hero">
   <div class="wrap">
     <h1>别只看排名，<em>算一算每一所大学的投资回报</em></h1>
-    <p class="sub">输入 GPA、标化成绩、意向专业和预算，一键生成「冲 / 稳 / 保」三档选校清单，附带每所学校的四年总成本、薪资中位数与投资回收期。</p>
+    <p class="sub">输入 GPA、标化成绩、意向专业和预算，一键生成「冲 / 稳 / 保」三档选校清单；最多 3 所学校并排对比录取概率、真实学费与 ROI。数据直连美国教育部 College Scorecard 官方数据包（2026-06-10 版）。</p>
     <div class="chips">
+      <span class="chip">官方数据 · 400 所 Top 院校</span>
       <span class="chip">冲稳保智能分层</span>
       <span class="chip">ROI 回收期测算</span>
-      <span class="chip">40 所 Top 院校参考数据集</span>
+      <span class="chip">三校并排对比</span>
       <span class="chip">一键导出诊断报告</span>
     </div>
     <button class="cta" type="button" onclick="document.getElementById('formSection').scrollIntoView()">免费开始测算</button>
-    <div class="note">当前版本使用公开资料整理的参考样本数据，正式数据管道（College Scorecard API / CDS）开发中。</div>
+    <div class="note" id="heroNote"></div>
   </div>
 </div>
 
 <main class="wrap">
 
-  <!-- ============ 档案输入 ============ -->
   <section id="formSection">
     <h2 class="sec-title">第一步 · 填写申请档案</h2>
     <p class="sec-sub">你的信息只保存在当前浏览器本地，不会上传到任何服务器。</p>
@@ -183,9 +210,7 @@
           </div>
           <div class="field" id="f-major">
             <label>意向专业 <span class="req">*</span></label>
-            <select id="major">
-              <option value="">请选择专业方向</option>
-            </select>
+            <select id="major"><option value="">请选择专业方向</option></select>
             <div class="hint">热门专业会引入竞争度折减因子</div>
             <div class="err">请选择一个专业方向</div>
           </div>
@@ -215,18 +240,15 @@
     </div>
   </section>
 
-  <!-- ============ 诊断结果 ============ -->
   <section id="resultSection">
     <h2 class="sec-title">第二步 · 你的选校诊断</h2>
     <p class="sec-sub" id="resultSub"></p>
-
     <div class="summary">
       <div class="stat reach"><div class="num" id="cntReach">0</div><div class="lbl">冲 · Reach</div></div>
       <div class="stat match"><div class="num" id="cntMatch">0</div><div class="lbl">稳 · Match</div></div>
       <div class="stat safe"><div class="num" id="cntSafe">0</div><div class="lbl">保 · Safety</div></div>
       <div class="stat"><div class="num" id="bestRoi" style="color:#a3801a;">–</div><div class="lbl" id="bestRoiLbl">最高 ROI 院校</div></div>
     </div>
-
     <div class="toolbar">
       <div class="tabs" id="tierTabs">
         <button data-tab="all" class="on">全部</button>
@@ -239,14 +261,12 @@
         <option value="prob">按录取概率排序</option>
         <option value="cost">按年成本从低到高</option>
         <option value="earn">按薪资从高到低</option>
-        <option value="rank">按排名梯队排序</option>
       </select>
       <label class="chk"><input type="checkbox" id="fltBudget">只看预算内</label>
       <label class="chk"><input type="checkbox" id="fltMajor">只看我的优势专业</label>
       <div class="spacer"></div>
       <button type="button" class="btn-report" id="exportBtn" data-primary-action>导出诊断报告</button>
     </div>
-
     <div class="cards" id="cardGrid"></div>
     <div class="empty" id="emptyBox">
       没有符合当前筛选条件的院校。
@@ -254,52 +274,59 @@
     </div>
   </section>
 
-  <!-- ============ 算法与数据 ============ -->
+  <section id="compareSection">
+    <h2 class="sec-title">学校对比 <span style="font-size:14px; color:var(--muted); font-weight:400;">最多对比 3 所</span></h2>
+    <p class="sec-sub">从诊断结果点「加入对比」，或直接在下方搜索任意院校。</p>
+    <div class="cmp-head">
+      <div class="cmp-search">
+        <input id="cmpInput" placeholder="搜索学校名称 / 城市，如 MIT、Austin、Ann Arbor…" autocomplete="off">
+        <div class="cmp-drop" id="cmpDrop"></div>
+      </div>
+      <button type="button" class="btn-ghost" id="cmpClear">清空对比</button>
+    </div>
+    <div class="cmp-slots" id="cmpSlots"></div>
+    <div id="cmpBody"></div>
+  </section>
+
   <section id="methodSection">
     <h2 class="sec-title">算法说明与数据口径</h2>
     <p class="sec-sub">透明的估算模型，比黑箱排名更值得信赖。</p>
     <div class="method-grid">
       <div class="m-card">
-        <h3>冲稳保匹配模型</h3>
-        <div class="formula">实力指数 = 0.6 × SAT适配度 + 0.4 × GPA系数<br>录取概率估算 = 国际生口径录取率 × (0.25 + 0.95 × 实力指数)<br>　　　　　　　× 专业竞争因子(热门专业 ×0.88) × 5</div>
+        <h3>数据来源：美国教育部 College Scorecard</h3>
         <ul>
-          <li><b>SAT 适配度</b>：你的分数落在该校录取新生 SAT 中位 50% 区间的位置（低于 25 分位递减，高于 75 分位有加成）。</li>
-          <li><b>专业竞争因子</b>：当你选择的专业是该校优势/热门专业时，概率打 0.88 折。</li>
+          <li>数据包版本：Most Recent Cohorts（2026-06-10 更新），含院校层（Institution）与专业层（Field of Study）两张官方表。</li>
+          <li>院校层字段：总录取率 ADM_RATE、SAT 中位 50% 区间（SATVR/MT 25–75）、年总成本 COSTT4_A（公立按州外口径修正）、平均净花费 NPT4、入学 10 年后年薪中位数 MD_EARN_WNE_P10、毕业负债中位数 DEBT_MDN、国际生占比 UGDS_NRA。</li>
+          <li>专业层字段：本科（CREDLEV=3）各 CIP 专业组毕业 2 年后年薪中位数 EARN_MDN_HI_2YR，按人数加权聚合。</li>
+          <li>入选范围：主要授予学士学位、本科生 ≥1000 人的学校，按入学 10 年后年薪中位数降序取前 400 所。</li>
+        </ul>
+      </div>
+      <div class="m-card">
+        <h3>冲稳保匹配模型</h3>
+        <div class="formula">实力指数 = 0.6 × SAT适配度 + 0.4 × GPA系数<br>录取概率估算 = 总录取率 × 0.7(国际生竞争折减) × (0.25 + 0.95 × 实力指数)<br>　　　　　　　× 专业竞争因子(热门专业 ×0.88) × 4</div>
+        <ul>
+          <li><b>SAT 适配度</b>：你的分数落在该校录取新生 SAT 中位 50% 区间的位置；官方未公布标化数据的学校按中性 0.5 处理。</li>
+          <li><b>专业竞争因子</b>：当你选择的专业是该校开设且收入靠前的专业时，概率打 0.88 折。</li>
           <li><b>分层规则</b>：概率 &lt;20% 为「冲」，20%–45% 为「稳」，&gt;45% 为「保」；总录取率 ≤6% 的超级选拔型院校一律归入「冲」。</li>
           <li>ACT 成绩按官方对照关系换算为 SAT 等效分后参与计算。</li>
         </ul>
       </div>
       <div class="m-card">
         <h3>ROI 计算模型</h3>
-        <div class="formula">四年总成本 = 年度总花费 × 4（按全额、无资助的保守口径）<br>投资回收期 = 四年总成本 ÷ 毕业后年薪中位数<br>ROI 指数 = 毕业 10 年累计薪资 ÷ 四年总成本</div>
+        <div class="formula">四年总成本 = 年总成本(国际生口径) × 4<br>投资回收期 = 四年总成本 ÷ 入学10年后年薪中位数<br>ROI 指数 = 10 年累计薪资 ÷ 四年总成本</div>
         <ul>
-          <li>薪资取各校公开口径的毕业后薪资中位数（College Scorecard / PayScale / 校方就业报告，口径为毕业后 4–10 年不等，横向对比时请注意）。</li>
-          <li>未计入助学金、奖学金与学费增长，结果偏保守，适合做同口径横向比较。</li>
-          <li>ROI 指数含义：投入 1 美元学费，10 年职业生涯累计赚回多少美元。</li>
-        </ul>
-      </div>
-      <div class="m-card src-list">
-        <h3>数据来源（部分锚点）</h3>
-        <ul>
-          <li>哈佛 2026-27 总花费 $91,634 — Harvard Registrar</li>
-          <li>斯坦福 2026-27 学费 $67,731 + 食宿 $22,944 — Stanford Financial Aid / Stanford News</li>
-          <li>哥大 2026-27 总花费约 $97,930 — Columbia Admissions</li>
-          <li>NYU 文理学院 2025-26 总花费 $96,988 — NYU 官方公告</li>
-          <li>MIT 2029 届录取率 4.52%、SAT 中位 1520–1570 — MIT Admissions / Crimson</li>
-          <li>杜克 2029 届录取率 5.2%、SAT 1520–1570、国际生占比 14% — Duke Admissions</li>
-          <li>佐治亚理工薪资中位数 $120k — U.S. Dept. of Education College Scorecard</li>
-          <li>CMU 2025 届本科就业报告均薪 $116,900 — 校方就业报告</li>
-          <li>其余院校为基于公开区间的参考估算值，正式版将以 College Scorecard API 全量数据替换。</li>
+          <li>薪资与成本均为官方口径、全额无资助的保守算法，未计入助学金，适合做同口径横向比较；「平均净花费」一栏展示官方助学金后口径，供对比参考。</li>
+          <li>专业层薪资为毕业 2 年后口径，与院校层 10 年口径不同，仅在对比页展示，不混入 ROI 计算。</li>
+          <li>录取概率为启发式估算，仅供选校参考，不构成录取承诺或升学建议。</li>
         </ul>
       </div>
       <div class="m-card">
         <h3>版本路线</h3>
         <div class="roadmap">
-          <div class="rm"><b>V1 · 当前</b>40 所 Top 院校参考样本 + 冲稳保/ROI 测算 + 报告导出</div>
-          <div class="rm"><b>V2 · 数据管道</b>接入 College Scorecard API、Common Data Set 解析、Open Doors 国际生数据</div>
-          <div class="rm"><b>V3 · 个性化</b>助学金精算、活动/文书背景评估、选校组合优化</div>
+          <div class="rm"><b>V2 · 当前</b>直连教育部官方数据包（400 校）+ 三校对比 + 冲稳保/ROI + 报告导出</div>
+          <div class="rm"><b>V3 · 数据管道</b>College Scorecard 实时 API、Common Data Set 解析、Open Doors 国际生数据</div>
+          <div class="rm"><b>V4 · 个性化</b>助学金精算、背景评估、选校组合优化</div>
         </div>
-        <p style="margin-top:10px;">本工具输出的录取概率为启发式估算，仅供选校参考，不构成录取承诺或升学建议。</p>
       </div>
     </div>
   </section>
@@ -307,310 +334,295 @@
 
 <footer>
   <div class="wrap">
-    <div>冲稳保 · ROI — 美本选校诊断器 MVP<br>数据为公开资料整理的参考样本，以各校官网与 College Scorecard 为准。</div>
+    <div>冲稳保 · ROI — 美本选校诊断器<br>数据源：U.S. Department of Education, College Scorecard（2026-06-10）。</div>
     <div>仅供学习研究使用 · 不构成升学或投资建议</div>
   </div>
 </footer>
 
-<!-- ============ 打印报告容器 ============ -->
 <div id="printReport"></div>
+<div id="toast"></div>
 
+<script src="assets/us-edu-data.js"></script>
 <script>
 "use strict";
-/* ================= 数据集 =================
-   字段: [id, 英文名, 中文名, 梯队, 类型, 州代码, 总录取率%, 国际生口径录取率%,
-         SAT中位25%, SAT中位75%, 年度总花费$, 薪资中位数$, 优势专业]
-   口径: 录取率参考 Class of 2029/2030 公开数据; 花费为 2025-27 年总花费口径;
-   薪资为毕业后 4-10 年公开中位数口径(来源不一, 横向对比需注意)。 */
-var MAJORS = {
-  cs:"计算机科学", eng:"工程", biz:"商科/经济", math:"数学/统计",
-  bio:"生物/医学预科", phy:"物理", hum:"人文", soc:"社会科学"
-};
-var STATE_ZH = {MA:"马萨诸塞",CA:"加利福尼亚",CT:"康涅狄格",NJ:"新泽西",NY:"纽约",IL:"伊利诺伊",
-  NC:"北卡罗来纳",PA:"宾夕法尼亚",MD:"马里兰",NH:"新罕布什尔",RI:"罗德岛",TN:"田纳西",
-  TX:"得克萨斯",IN:"印第安纳",DC:"华盛顿特区",MO:"密苏里",MI:"密歇根",VA:"弗吉尼亚",
-  GA:"佐治亚",WA:"华盛顿州",OH:"俄亥俄"};
-var RAW = [
-  ["mit","Massachusetts Institute of Technology","麻省理工学院",2,"私立","MA",4.5,4.5,1520,1570,85710,131633,"cs,eng,math,phy"],
-  ["harvard","Harvard University","哈佛大学",3,"私立","MA",3.6,3.0,1500,1580,91634,136700,"cs,biz,math,bio,hum,soc"],
-  ["stanford","Stanford University","斯坦福大学",4,"私立","CA",3.9,3.5,1510,1570,96500,137000,"cs,eng,biz,phy"],
-  ["caltech","California Institute of Technology","加州理工学院",5,"私立","CA",3.0,3.0,1530,1580,92000,112166,"phy,math,eng,cs"],
-  ["yale","Yale University","耶鲁大学",6,"私立","CT",4.75,4.0,1500,1570,90000,96000,"hum,soc,biz,math"],
-  ["princeton","Princeton University","普林斯顿大学",7,"私立","NJ",4.5,4.0,1510,1570,89000,100000,"math,phy,biz,hum"],
-  ["columbia","Columbia University","哥伦比亚大学",8,"私立","NY",4.2,4.0,1510,1570,97930,105000,"biz,cs,hum,soc"],
-  ["uchicago","University of Chicago","芝加哥大学",9,"私立","IL",5.2,4.5,1510,1570,98301,105000,"biz,math,soc,phy"],
-  ["duke","Duke University","杜克大学",10,"私立","NC",5.2,4.5,1520,1570,88000,95000,"biz,bio,cs,soc"],
-  ["penn","University of Pennsylvania","宾夕法尼亚大学",11,"私立","PA",6.0,5.0,1500,1560,92000,103246,"biz,cs,eng"],
-  ["jhu","Johns Hopkins University","约翰霍普金斯大学",12,"私立","MD",7.0,6.0,1500,1560,90000,95000,"bio,cs,eng"],
-  ["northwestern","Northwestern University","西北大学",13,"私立","IL",7.0,6.0,1500,1560,93000,95000,"biz,hum,cs,soc"],
-  ["dartmouth","Dartmouth College","达特茅斯学院",14,"私立","NH",6.5,5.5,1470,1560,93000,92300,"biz,soc,hum"],
-  ["brown","Brown University","布朗大学",15,"私立","RI",5.65,5.0,1500,1560,91000,93000,"cs,hum,bio,soc"],
-  ["vanderbilt","Vanderbilt University","范德堡大学",16,"私立","TN",6.0,5.0,1510,1560,90000,93000,"biz,bio,hum"],
-  ["rice","Rice University","莱斯大学",17,"私立","TX",8.0,6.5,1500,1560,80000,95000,"cs,eng,phy,biz"],
-  ["cornell","Cornell University","康奈尔大学",18,"私立","NY",7.0,6.0,1470,1550,92000,105000,"cs,eng,bio,biz,hum"],
-  ["notredame","University of Notre Dame","圣母大学",19,"私立","IN",12.0,9.0,1450,1550,80000,95000,"biz,hum,soc"],
-  ["georgetown","Georgetown University","乔治城大学",20,"私立","DC",13.0,10.0,1430,1550,89000,100000,"soc,biz,hum"],
-  ["washu","Washington University in St. Louis","圣路易斯华盛顿大学",21,"私立","MO",12.0,9.0,1480,1550,89000,93000,"biz,bio,cs,soc"],
-  ["cmu","Carnegie Mellon University","卡内基梅隆大学",22,"私立","PA",11.0,8.0,1500,1560,88000,116900,"cs,eng,math,biz"],
-  ["berkeley","UC Berkeley","加州大学伯克利分校",23,"公立","CA",11.0,8.0,1310,1540,72000,105000,"cs,eng,math,phy,soc"],
-  ["ucla","UCLA","加州大学洛杉矶分校",24,"公立","CA",9.5,8.0,1290,1540,70000,90000,"cs,eng,bio,biz"],
-  ["umich","University of Michigan","密歇根大学安娜堡分校",25,"公立","MI",18.0,9.6,1350,1530,72000,95000,"cs,eng,biz"],
-  ["uva","University of Virginia","弗吉尼亚大学",26,"公立","VA",16.0,9.6,1400,1540,74000,95000,"biz,soc,hum"],
-  ["unc","UNC Chapel Hill","北卡罗来纳大学教堂山分校",27,"公立","NC",16.0,8.0,1400,1530,53000,85000,"biz,bio,hum,soc"],
-  ["usc","University of Southern California","南加州大学",28,"私立","CA",10.0,8.0,1450,1550,99139,95000,"cs,eng,biz,hum"],
-  ["nyu","New York University","纽约大学",29,"私立","NY",8.0,7.0,1450,1550,96988,85000,"biz,cs,hum,soc"],
-  ["tufts","Tufts University","塔夫茨大学",30,"私立","MA",10.0,8.0,1480,1550,90000,90000,"soc,hum,cs,bio"],
-  ["emory","Emory University","埃默里大学",31,"私立","GA",11.0,9.0,1440,1540,88000,85000,"bio,biz,hum"],
-  ["bc","Boston College","波士顿学院",32,"私立","MA",16.0,12.0,1430,1540,87000,90000,"biz,hum,soc"],
-  ["bu","Boston University","波士顿大学",33,"私立","MA",11.0,9.0,1350,1500,87000,82000,"biz,cs,eng,hum"],
-  ["gatech","Georgia Institute of Technology","佐治亚理工学院",34,"公立","GA",16.0,8.0,1380,1520,47000,120000,"cs,eng,math,biz"],
-  ["uiuc","UIUC","伊利诺伊大学香槟分校",35,"公立","IL",44.0,20.0,1320,1500,52000,95000,"cs,eng,math"],
-  ["uw","University of Washington","华盛顿大学西雅图分校",36,"公立","WA",43.0,22.0,1230,1470,55000,90000,"cs,eng,bio,math"],
-  ["purdue","Purdue University","普渡大学",37,"公立","IN",50.0,25.0,1210,1450,42000,95000,"cs,eng,math,phy"],
-  ["utaustin","UT Austin","得克萨斯大学奥斯汀分校",38,"公立","TX",29.0,12.0,1240,1490,58000,90000,"cs,eng,biz"],
-  ["ucsd","UC San Diego","加州大学圣迭戈分校",39,"公立","CA",28.0,18.0,1270,1480,68000,88000,"cs,eng,bio,phy"],
-  ["casewestern","Case Western Reserve University","凯斯西储大学",40,"私立","OH",28.0,18.0,1400,1520,85000,85000,"eng,bio,cs,phy"],
-  ["rochester","University of Rochester","罗切斯特大学",41,"私立","NY",36.0,25.0,1420,1530,87000,85000,"math,phy,biz,cs"]
-];
-var SCHOOLS = RAW.map(function(r){
-  return {id:r[0],name:r[1],zh:r[2],rank:r[3],type:r[4],state:r[5],rate:r[6],intlRate:r[7],
-          sat25:r[8],sat75:r[9],cost:r[10],earnings:r[11],majors:r[12].split(",")};
-});
+/* ================= 数据加载（官方优先，失败回退内置样本） ================= */
+var OFFICIAL = !!(window.EDU_DATA && window.EDU_DATA.schools && window.EDU_DATA.schools.length);
+var MAJOR_ZH = OFFICIAL ? window.EDU_DATA.majorZh : {};
+var MAJORS = {cs:"计算机科学",eng:"工程",biz:"商科/管理",math:"数学/统计",bio:"生物/医学预科",phy:"物理科学",hum:"人文/文学",soc:"社会科学"};
+var MAJOR_CIP = {cs:["11"],eng:["14"],biz:["52"],math:["27"],bio:["26"],phy:["40"],hum:["23","16","38","54"],soc:["45","42"]};
+var STATE_ZH = {MA:"马萨诸塞",CA:"加利福尼亚",CT:"康涅狄格",NJ:"新泽西",NY:"纽约",IL:"伊利诺伊",NC:"北卡罗来纳",PA:"宾夕法尼亚",MD:"马里兰",NH:"新罕布什尔",RI:"罗德岛",TN:"田纳西",TX:"得克萨斯",IN:"印第安纳",DC:"华盛顿特区",MO:"密苏里",MI:"密歇根",VA:"弗吉尼亚",GA:"佐治亚",WA:"华盛顿州",OH:"俄亥俄"};
+function ctlZh(c){ return c==="营利" ? "营利性" : c+"立"; }
 
-/* ================= ACT → SAT 换算 ================= */
-var ACT_MAP = {36:1600,35:1575,34:1545,33:1520,32:1490,31:1450,30:1400,29:1360,
-  28:1320,27:1280,26:1240,25:1200,24:1160,23:1120,22:1080,21:1050,20:1020};
-function actToSat(act){
-  if(ACT_MAP[act]) return ACT_MAP[act];
-  if(act < 20) return Math.max(400, act*45 + 120);
-  return 1600;
+var SCHOOLS = [];
+if (OFFICIAL) {
+  SCHOOLS = window.EDU_DATA.schools.map(function(s){
+    return {u:s.u, name:s.n, city:s.city, st:s.st, ctl:s.ctl, adm:s.adm,
+      s25:s.s25, s75:s.s75, cost:s.cost, npt:s.npt, earn:s.earn, debt:s.debt,
+      intl:s.intl, ugd:s.ugd, m:s.m||{}};
+  });
+} else {
+  /* 回退：V1 内置 40 校参考样本 */
+  var RAW=[["mit","Massachusetts Institute of Technology","MA",4.5,1520,1570,85710,20111,131633,12462,11.7,"11,14,27,40"],["harvard","Harvard University","MA",3.6,1500,1580,91634,19066,136700,12500,14.6,"11,52,27,26,23,45"],["stanford","Stanford University","CA",3.9,1510,1570,96500,18500,137000,9851,12.8,"11,14,52,40"],["yale","Yale University","CT",4.75,1500,1570,90000,18000,96000,13000,13.0,"23,45,52,27"],["princeton","Princeton University","NJ",4.5,1510,1570,89000,17500,100000,11000,12.0,"27,40,52,23"],["columbia","Columbia University","NY",4.2,1510,1570,97930,21000,105000,16000,15.0,"52,11,23,45"],["uchicago","University of Chicago","IL",5.2,1510,1570,98301,22000,105000,15000,16.0,"52,27,45,40"],["duke","Duke University","NC",5.2,1520,1570,88000,20000,95000,14000,14.0,"52,26,11,45"],["penn","University of Pennsylvania","PA",6.0,1500,1560,92000,21000,103246,16763,12.0,"52,11,14"],["jhu","Johns Hopkins University","MD",7.0,1500,1560,90000,20000,95000,15000,15.0,"26,11,14"],["northwestern","Northwestern University","IL",7.0,1500,1560,93000,21000,95000,16000,11.0,"52,23,11,45"],["dartmouth","Dartmouth College","NH",6.5,1470,1560,93000,20000,92300,14000,12.0,"52,45,23"],["brown","Brown University","RI",5.65,1500,1560,91000,19000,93000,13000,12.0,"11,23,26,45"],["vanderbilt","Vanderbilt University","TN",6.0,1510,1560,90000,20000,93000,14000,11.0,"52,26,23"],["rice","Rice University","TX",8.0,1500,1560,80000,16000,95000,12000,13.0,"11,14,40,52"],["cornell","Cornell University","NY",7.0,1470,1550,92000,21000,105000,17000,14.0,"11,14,26,52,23"],["notredame","University of Notre Dame","IN",12.0,1450,1550,80000,18000,95000,16000,9.0,"52,23,45"],["georgetown","Georgetown University","DC",13.0,1430,1550,89000,19000,100000,15000,14.0,"45,52,23"],["washu","Washington University in St. Louis","MO",12.0,1480,1550,89000,19000,93000,15000,11.0,"52,26,11,45"],["cmu","Carnegie Mellon University","PA",11.0,1500,1560,88000,20000,116900,17000,16.0,"11,14,27,52"],["berkeley","UC Berkeley","CA",11.0,1310,1540,72000,14000,105000,11000,9.0,"11,14,27,40,45"],["ucla","UCLA","CA",9.5,1290,1540,72814,12548,90000,12000,7.7,"11,14,26,52"],["umich","University of Michigan-Ann Arbor","MI",18.0,1350,1530,72000,15000,95000,16000,10.0,"11,14,52"],["uva","University of Virginia","VA",16.0,1400,1540,74000,16000,95000,16000,9.0,"52,45,23"],["unc","UNC Chapel Hill","NC",16.0,1400,1530,53000,11000,85000,13000,6.0,"52,26,23,45"],["usc","University of Southern California","CA",10.0,1450,1550,99139,24000,95000,17000,16.0,"11,14,52,23"],["nyu","New York University","NY",8.0,1450,1550,96988,23000,85000,18500,26.1,"52,11,23,45"],["tufts","Tufts University","MA",10.0,1480,1550,90000,20000,90000,16000,12.0,"45,23,11,26"],["emory","Emory University","GA",11.0,1440,1540,88000,19000,85000,15000,11.0,"26,52,23"],["bc","Boston College","MA",16.0,1430,1540,87000,18000,90000,15000,9.0,"52,23,45"],["bu","Boston University","MA",11.0,1350,1500,87000,21000,82000,19000,14.0,"52,11,14,23"],["gatech","Georgia Institute of Technology","GA",16.0,1370,1540,50593,12116,120000,20000,8.0,"11,14,27,52"],["uiuc","UIUC","IL",44.0,1320,1500,52000,16000,95000,18000,13.0,"11,14,27"],["uw","University of Washington-Seattle","WA",43.0,1230,1470,55000,14000,90000,14000,12.0,"11,14,26,27"],["purdue","Purdue University","IN",50.0,1210,1450,42000,12000,95000,19000,9.0,"11,14,27,40"],["utaustin","UT Austin","TX",29.0,1240,1490,58000,14000,90000,16000,6.0,"11,14,52"],["ucsd","UC San Diego","CA",28.0,1270,1480,68000,13000,88000,12000,13.0,"11,14,26,40"],["casewestern","Case Western Reserve University","OH",28.0,1400,1520,85000,21000,85000,21488,11.2,"14,26,11,40"],["rochester","University of Rochester","NY",36.0,1420,1530,87000,20000,85000,18000,15.0,"27,40,52,11"],["caltech","California Institute of Technology","CA",3.0,1530,1580,92000,21000,112166,17747,16.0,"40,27,14,11"]];
+  SCHOOLS = RAW.map(function(r){return {u:r[0],name:r[1],city:"—",st:r[2],ctl:"私",adm:r[3]/100,
+    s25:r[4],s75:r[5],cost:r[6],npt:r[7],earn:r[8],debt:r[9],intl:r[10],ugd:null,
+    m:r[11].split(",").reduce(function(a,k){a[k]=null;return a;},{})};});
+}
+var byId = {}; SCHOOLS.forEach(function(s){ byId[s.u]=s; });
+document.getElementById("heroNote").textContent = OFFICIAL
+  ? "当前数据：美国教育部 College Scorecard " + window.EDU_DATA.meta.updated + " 版 · " + SCHOOLS.length + " 所院校 · " + "字段口径见「算法与数据」。"
+  : "未检测到官方数据文件，当前使用内置参考样本（40 所）。";
+
+/* ================= 通用 ================= */
+function $(id){ return document.getElementById(id); }
+function fmtMoney(n){ return n==null ? "—" : "$" + Math.round(n).toLocaleString("en-US"); }
+function pct(v,d){ return v==null ? "—" : (v*100).toFixed(d==null?1:d) + "%"; }
+var TIER_ZH = {reach:"冲", match:"稳", safe:"保"};
+var toastTimer = null;
+function toast(msg){
+  var t = $("toast"); t.textContent = msg; t.classList.add("show");
+  clearTimeout(toastTimer); toastTimer = setTimeout(function(){ t.classList.remove("show"); }, 2200);
 }
 
-/* ================= 核心算法 ================= */
-function satFit(sat, s25, s75){
-  if(sat <= s25) return Math.max(0, 0.3 * (1 - (s25 - sat)/160));
-  if(sat >= s75) return Math.min(1, 0.9 + 0.1 * Math.min((sat - s75)/80, 1));
-  return 0.3 + 0.6 * (sat - s25) / (s75 - s25);
+/* ================= ACT→SAT ================= */
+var ACT_MAP={36:1600,35:1575,34:1545,33:1520,32:1490,31:1450,30:1400,29:1360,28:1320,27:1280,26:1240,25:1200,24:1160,23:1120,22:1080,21:1050,20:1020};
+function actToSat(a){ if(ACT_MAP[a])return ACT_MAP[a]; if(a<20)return Math.max(400,a*45+120); return 1600; }
+
+/* ================= 算法 ================= */
+function satFit(sat,s25,s75){
+  if(s25==null||s75==null) return 0.5;
+  if(sat<=s25) return Math.max(0,0.3*(1-(s25-sat)/160));
+  if(sat>=s75) return Math.min(1,0.9+0.1*Math.min((sat-s75)/80,1));
+  return 0.3+0.6*(sat-s25)/(s75-s25);
 }
-function evaluate(school, prof){
-  var gpaScore = Math.min(prof.gpa / 4.0, 1.0);
-  var strength = 0.6 * satFit(prof.sat, school.sat25, school.sat75) + 0.4 * gpaScore;
-  var majorHit = school.majors.indexOf(prof.major) >= 0;
-  var p = school.intlRate * (0.25 + 0.95 * strength) * (majorHit ? 0.88 : 1) * 5;
-  p = Math.max(1, Math.min(93, p));
-  var tier = p >= 45 ? "safe" : (p >= 20 ? "match" : "reach");
-  if(school.rate <= 6) tier = "reach";
-  return {
-    school: school,
-    prob: Math.round(p),
-    tier: tier,
-    majorHit: majorHit,
-    overBudget: school.cost > prof.budget,
-    cost4: school.cost * 4,
-    payback: (school.cost * 4) / school.earnings,
-    roi10: (school.earnings * 10) / (school.cost * 4)
-  };
+function majorPrefixes(key){ return MAJOR_CIP[key]||[]; }
+function schoolMajorEarn(s, key){
+  var ps = majorPrefixes(key), best = null;
+  ps.forEach(function(p){ var v = s.m[p]; if(v!=null && (best==null||v>best)) best=v; });
+  return best;
+}
+function evaluate(s, prof){
+  var strength = 0.6*satFit(prof.sat,s.s25,s.s75) + 0.4*Math.min(prof.gpa/4.0,1);
+  var hit = majorPrefixes(prof.major).some(function(p){ return s.m[p]!=null; });
+  var x = null, tier = null;
+  if(s.adm!=null){
+    var p = s.adm*100*0.7*(0.25+0.95*strength)*(hit?0.88:1)*4;
+    p = Math.max(1, Math.min(93, p));
+    tier = p>=45?"safe":(p>=20?"match":"reach");
+    if(s.adm<=0.06) tier="reach";
+    x = Math.round(p);
+  }
+  var roi = null, payback = null;
+  if(s.cost!=null && s.earn){ roi = (s.earn*10)/(s.cost*4); payback = (s.cost*4)/s.earn; }
+  return {school:s, prob:x, tier:tier, majorHit:hit, majorEarn:schoolMajorEarn(s,prof.major),
+    overBudget: s.cost!=null && s.cost>prof.budget,
+    cost4: s.cost!=null ? s.cost*4 : null, payback:payback, roi10:roi};
 }
 
 /* ================= 状态 ================= */
-var state = {
-  testType: "SAT",
-  results: [],
-  tab: "all",
-  sort: "roi",
-  fltBudget: false,
-  fltMajor: false,
-  profile: null
-};
-var LS_KEY = "cwb-profile-v1";
-var TIER_ZH = {reach:"冲", match:"稳", safe:"保"};
-
-function $(id){ return document.getElementById(id); }
-function fmtMoney(n){ return "$" + Math.round(n).toLocaleString("en-US"); }
+var state = {testType:"SAT", results:[], tab:"all", sort:"roi", fltBudget:false, fltMajor:false, profile:null, cmp:[]};
+var LS_KEY="cwb-profile-v2";
 
 /* ================= 表单 ================= */
-(function initMajorOptions(){
-  var sel = $("major");
-  Object.keys(MAJORS).forEach(function(k){
-    var o = document.createElement("option");
-    o.value = k; o.textContent = MAJORS[k];
-    sel.appendChild(o);
-  });
-})();
-$("segSat").addEventListener("click", function(){ setTestType("SAT"); });
-$("segAct").addEventListener("click", function(){ setTestType("ACT"); });
-function setTestType(t){
-  state.testType = t;
-  $("segSat").classList.toggle("on", t==="SAT");
-  $("segAct").classList.toggle("on", t==="ACT");
-  $("testScore").placeholder = t==="SAT" ? "SAT 400 – 1600" : "ACT 1 – 36";
-  $("testHint").textContent = t==="SAT" ? "SAT 总分 400 – 1600" : "ACT 综合分 1 – 36，将自动换算为 SAT 等效分";
-  $("testErr").textContent = t==="SAT" ? "请输入有效的 SAT 分数（400 – 1600）" : "请输入有效的 ACT 分数（1 – 36）";
-}
-function setInvalid(fid, bad){ $(fid).classList.toggle("invalid", bad); return !bad; }
+(function(){ var sel=$("major"); Object.keys(MAJORS).forEach(function(k){ var o=document.createElement("option"); o.value=k; o.textContent=MAJORS[k]; sel.appendChild(o); }); })();
+$("segSat").onclick=function(){setTestType("SAT");}; $("segAct").onclick=function(){setTestType("ACT");};
+function setTestType(t){ state.testType=t; $("segSat").classList.toggle("on",t==="SAT"); $("segAct").classList.toggle("on",t==="ACT");
+  $("testScore").placeholder = t==="SAT"?"SAT 400 – 1600":"ACT 1 – 36";
+  $("testHint").textContent = t==="SAT"?"SAT 总分 400 – 1600":"ACT 综合分 1 – 36，将自动换算为 SAT 等效分";
+  $("testErr").textContent = t==="SAT"?"请输入有效的 SAT 分数（400 – 1600）":"请输入有效的 ACT 分数（1 – 36）"; }
+function setInvalid(fid,bad){ $(fid).classList.toggle("invalid",bad); return !bad; }
 
 $("profileForm").addEventListener("submit", function(e){
   e.preventDefault();
-  var ok = true;
-  var gpa = parseFloat($("gpa").value);
-  ok = setInvalid("f-gpa", !(gpa >= 2 && gpa <= 4.5)) && ok;
-  var major = $("major").value;
-  ok = setInvalid("f-major", !major) && ok;
-  var raw = parseFloat($("testScore").value);
-  var testOk = state.testType === "SAT" ? (raw >= 400 && raw <= 1600) : (raw >= 1 && raw <= 36);
-  ok = setInvalid("f-test", !testOk) && ok;
-  var budget = parseFloat($("budget").value);
-  ok = setInvalid("f-budget", !(budget >= 20000 && budget <= 150000)) && ok;
+  var ok=true;
+  var gpa=parseFloat($("gpa").value); ok=setInvalid("f-gpa",!(gpa>=2&&gpa<=4.5))&&ok;
+  var major=$("major").value; ok=setInvalid("f-major",!major)&&ok;
+  var raw=parseFloat($("testScore").value);
+  var testOk = state.testType==="SAT" ? (raw>=400&&raw<=1600) : (raw>=1&&raw<=36);
+  ok=setInvalid("f-test",!testOk)&&ok;
+  var budget=parseFloat($("budget").value); ok=setInvalid("f-budget",!(budget>=20000&&budget<=150000))&&ok;
   if(!ok) return;
-
-  var sat = state.testType === "SAT" ? Math.round(raw) : actToSat(Math.round(raw));
-  var profile = {gpa:gpa, major:major, sat:sat, budget:budget,
-    testType:state.testType, testRaw:Math.round(raw)};
-  state.profile = profile;
-  try{ localStorage.setItem(LS_KEY, JSON.stringify(profile)); }catch(err){}
-  runDiagnosis(profile);
+  var prof={gpa:gpa,major:major,sat:state.testType==="SAT"?Math.round(raw):actToSat(Math.round(raw)),budget:budget,testType:state.testType,testRaw:Math.round(raw)};
+  state.profile=prof;
+  try{ localStorage.setItem(LS_KEY, JSON.stringify(prof)); }catch(err){}
+  runDiagnosis(prof);
 });
+$("resetBtn").onclick=function(){ $("profileForm").reset(); try{localStorage.removeItem(LS_KEY);}catch(err){}
+  $("restoredTip").style.display="none"; ["f-gpa","f-major","f-test","f-budget"].forEach(function(id){$(id).classList.remove("invalid");});
+  $("resultSection").style.display="none"; state.results=[]; };
+(function(){ var s=null; try{s=JSON.parse(localStorage.getItem(LS_KEY)||"null");}catch(err){}
+  if(!s)return; $("gpa").value=s.gpa; $("major").value=s.major; $("budget").value=s.budget; setTestType(s.testType||"SAT"); $("testScore").value=s.testRaw; $("restoredTip").style.display="inline"; })();
 
-$("resetBtn").addEventListener("click", function(){
-  $("profileForm").reset();
-  try{ localStorage.removeItem(LS_KEY); }catch(err){}
-  $("restoredTip").style.display = "none";
-  ["f-gpa","f-major","f-test","f-budget"].forEach(function(id){ $(id).classList.remove("invalid"); });
-  $("resultSection").style.display = "none";
-  state.results = [];
-});
-
-/* 恢复上次档案 */
-(function restore(){
-  var saved = null;
-  try{ saved = JSON.parse(localStorage.getItem(LS_KEY) || "null"); }catch(err){}
-  if(!saved) return;
-  $("gpa").value = saved.gpa;
-  $("major").value = saved.major;
-  $("budget").value = saved.budget;
-  setTestType(saved.testType || "SAT");
-  $("testScore").value = saved.testRaw;
-  $("restoredTip").style.display = "inline";
-})();
-
-/* ================= 诊断与渲染 ================= */
-function runDiagnosis(profile){
-  state.results = SCHOOLS.map(function(s){ return evaluate(s, profile); });
-  $("resultSection").style.display = "block";
-  $("resultSub").textContent = "档案：GPA " + profile.gpa.toFixed(2) + " · " +
-    profile.testType + " " + profile.testRaw + "（SAT 等效 " + profile.sat + "） · " +
-    MAJORS[profile.major] + " · 年预算 " + fmtMoney(profile.budget);
-  var r=0,m=0,s=0;
-  state.results.forEach(function(x){ if(x.tier==="reach")r++; else if(x.tier==="match")m++; else s++; });
-  $("cntReach").textContent = r; $("cntMatch").textContent = m; $("cntSafe").textContent = s;
-  var best = state.results.slice().sort(function(a,b){ return b.roi10 - a.roi10; })[0];
-  $("bestRoi").textContent = best.roi10.toFixed(1) + "×";
-  $("bestRoiLbl").textContent = "最高 ROI：" + best.school.zh;
-  renderCards();
-  $("resultSection").scrollIntoView();
+/* ================= 诊断 ================= */
+function runDiagnosis(prof){
+  state.results = SCHOOLS.filter(function(s){return s.adm!=null;}).map(function(s){return evaluate(s,prof);});
+  $("resultSection").style.display="block";
+  $("resultSub").textContent="档案：GPA "+prof.gpa.toFixed(2)+" · "+prof.testType+" "+prof.testRaw+"（SAT 等效 "+prof.sat+"） · "+MAJORS[prof.major]+" · 年预算 "+fmtMoney(prof.budget);
+  var r=0,m=0,sf=0; state.results.forEach(function(x){ if(x.tier==="reach")r++; else if(x.tier==="match")m++; else sf++; });
+  $("cntReach").textContent=r; $("cntMatch").textContent=m; $("cntSafe").textContent=sf;
+  var best=state.results.filter(function(x){return x.roi10;}).sort(function(a,b){return b.roi10-a.roi10;})[0];
+  if(best){ $("bestRoi").textContent=best.roi10.toFixed(1)+"×"; $("bestRoiLbl").textContent="最高 ROI："+best.school.name; }
+  renderCards(); $("resultSection").scrollIntoView();
 }
-
 function currentView(){
-  var list = state.results.filter(function(x){
-    if(state.tab !== "all" && x.tier !== state.tab) return false;
-    if(state.fltBudget && x.overBudget) return false;
-    if(state.fltMajor && !x.majorHit) return false;
-    return true;
-  });
-  var sorters = {
-    roi:  function(a,b){ return b.roi10 - a.roi10; },
-    prob: function(a,b){ return b.prob - a.prob; },
-    cost: function(a,b){ return a.school.cost - b.school.cost; },
-    earn: function(a,b){ return b.school.earnings - a.school.earnings; },
-    rank: function(a,b){ return a.school.rank - b.school.rank || b.prob - a.prob; }
-  };
-  list.sort(sorters[state.sort]);
-  return list;
+  var list=state.results.filter(function(x){
+    if(state.tab!=="all"&&x.tier!==state.tab)return false;
+    if(state.fltBudget&&x.overBudget)return false;
+    if(state.fltMajor&&!x.majorHit)return false;
+    return true; });
+  var S={roi:function(a,b){return (b.roi10||0)-(a.roi10||0);},prob:function(a,b){return (b.prob||0)-(a.prob||0);},
+    cost:function(a,b){return (a.school.cost||1e15)-(b.school.cost||1e15);},earn:function(a,b){return (b.school.earn||0)-(a.school.earn||0);}};
+  list.sort(S[state.sort]); return list;
 }
-
+function inCmp(u){ return state.cmp.indexOf(u)>=0; }
 function cardHtml(x){
-  var s = x.school;
-  var barColor = x.tier==="reach" ? "var(--reach)" : (x.tier==="match" ? "var(--match)" : "var(--safe)");
-  var tags = '<span class="tag">' + s.type + ' · ' + (STATE_ZH[s.state]||s.state) + '</span>' +
-             '<span class="tag">录取率 ' + s.rate + '%</span>' +
-             '<span class="tag">SAT 中位 ' + s.sat25 + '–' + s.sat75 + '</span>';
-  if(x.majorHit) tags += '<span class="tag major">我的优势专业：' + MAJORS[state.profile.major] + '</span>';
-  if(x.overBudget) tags += '<span class="tag over">超预算 ' + fmtMoney(s.cost - state.profile.budget) + '/年</span>';
-  return '<div class="school-card">' +
-    '<div class="sc-head"><div class="sc-name">' + s.zh +
-      '<small>' + s.name + ' · 梯队 Top ' + s.rank + '</small></div>' +
-      '<span class="tier-badge ' + x.tier + '">' + TIER_ZH[x.tier] + ' · ' + x.prob + '%</span></div>' +
-    '<div class="prob-row"><span>录取概率估算</span><div class="prob-bar"><i style="width:' +
-      x.prob + '%;background:' + barColor + '"></i></div><span class="prob-val">' + x.prob + '%</span></div>' +
-    '<div class="kv">' +
-      '<div><span>年总花费</span><b>' + fmtMoney(s.cost) + '</b></div>' +
-      '<div><span>四年总成本</span><b>' + fmtMoney(x.cost4) + '</b></div>' +
-      '<div><span>薪资中位数</span><b>' + fmtMoney(s.earnings) + '/年</b></div>' +
-      '<div><span>投资回收期</span><b>' + x.payback.toFixed(1) + ' 年</b></div>' +
-      '<div><span>ROI 指数（10年）</span><b class="gold">' + x.roi10.toFixed(1) + '×</b></div>' +
-      '<div><span>你的 SAT 等效分</span><b>' + state.profile.sat + '</b></div>' +
-    '</div>' +
-    '<div class="tags">' + tags + '</div>' +
-  '</div>';
+  var s=x.school;
+  var barColor = x.tier==="reach"?"var(--reach)":(x.tier==="match"?"var(--match)":(x.tier==="safe"?"var(--safe)":"#98a4b3"));
+  var badge = x.tier ? '<span class="tier-badge '+x.tier+'">'+TIER_ZH[x.tier]+' · '+x.prob+'%</span>' : '<span class="tier-badge none">无录取率数据</span>';
+  var tags='<span class="tag">'+ctlZh(s.ctl)+' · '+(STATE_ZH[s.st]||s.st)+'</span><span class="tag">录取率 '+pct(s.adm)+'</span>';
+  if(s.s25!=null) tags+='<span class="tag">SAT 中位 '+s.s25+'–'+s.s75+'</span>';
+  if(x.majorHit) tags+='<span class="tag major">优势专业：'+MAJORS[state.profile.major]+(x.majorEarn!=null?' · $'+x.majorEarn.toLocaleString("en-US"):'')+'</span>';
+  if(x.overBudget) tags+='<span class="tag over">超预算 '+fmtMoney(s.cost-state.profile.budget)+'/年</span>';
+  var added=inCmp(s.u);
+  return '<div class="school-card"><div class="sc-head"><div class="sc-name">'+s.name+
+    '<small>'+s.city+' · '+(STATE_ZH[s.st]||s.st)+' · '+ctlZh(s.ctl)+(s.ugd?' · 本科生 '+s.ugd.toLocaleString("en-US"):'')+'</small></div>'+badge+'</div>'+
+    '<div class="prob-row"><span>录取概率估算</span><div class="prob-bar"><i style="width:'+(x.prob||0)+'%;background:'+barColor+'"></i></div><span class="prob-val">'+(x.prob!=null?x.prob+"%":"—")+'</span></div>'+
+    '<div class="kv"><div><span>年总成本(国际生)</span><b>'+fmtMoney(s.cost)+'</b></div><div><span>平均净花费</span><b>'+fmtMoney(s.npt)+'</b></div>'+
+    '<div><span>10年后薪资中位数</span><b>'+fmtMoney(s.earn)+'/年</b></div><div><span>投资回收期</span><b>'+(x.payback!=null?x.payback.toFixed(1)+' 年':'—')+'</b></div>'+
+    '<div><span>ROI 指数(10年)</span><b class="gold">'+(x.roi10!=null?x.roi10.toFixed(1)+'×':'—')+'</b></div><div><span>毕业负债中位数</span><b>'+fmtMoney(s.debt)+'</b></div></div>'+
+    '<div class="tags">'+tags+'</div>'+
+    '<div class="sc-actions"><button type="button" class="btn-cmp'+(added?' added':'')+'" data-cmp="'+s.u+'">'+(added?'已在对比中 ✓':'+ 加入对比')+'</button></div></div>';
 }
-
 function renderCards(){
-  var list = currentView();
-  var grid = $("cardGrid");
-  grid.innerHTML = list.map(cardHtml).join("");
-  $("emptyBox").style.display = list.length ? "none" : "block";
+  var list=currentView();
+  $("cardGrid").innerHTML=list.slice(0,60).map(cardHtml).join("");
+  $("emptyBox").style.display=list.length?"none":"block";
 }
+$("cardGrid").addEventListener("click", function(e){
+  var b=e.target.closest("button[data-cmp]"); if(!b) return;
+  addCmp(b.getAttribute("data-cmp")); renderCards();
+});
+$("tierTabs").addEventListener("click", function(e){ var b=e.target.closest("button"); if(!b)return; state.tab=b.dataset.tab;
+  Array.prototype.forEach.call(this.querySelectorAll("button"),function(x){x.classList.toggle("on",x===b);}); renderCards(); });
+$("sortBy").onchange=function(){state.sort=this.value;renderCards();};
+$("fltBudget").onchange=function(){state.fltBudget=this.checked;renderCards();};
+$("fltMajor").onchange=function(){state.fltMajor=this.checked;renderCards();};
+$("clearFilterBtn").onclick=function(){ state.tab="all";state.fltBudget=false;state.fltMajor=false;$("fltBudget").checked=false;$("fltMajor").checked=false;
+  Array.prototype.forEach.call($("tierTabs").querySelectorAll("button"),function(b){b.classList.toggle("on",b.dataset.tab==="all");}); renderCards(); };
 
-$("tierTabs").addEventListener("click", function(e){
-  var btn = e.target.closest("button"); if(!btn) return;
-  state.tab = btn.dataset.tab;
-  Array.prototype.forEach.call(this.querySelectorAll("button"), function(b){
-    b.classList.toggle("on", b === btn);
-  });
-  renderCards();
+/* ================= 学校对比 ================= */
+function addCmp(u){
+  if(!byId[u]) return;
+  if(inCmp(u)){ toast("该学校已在对比中"); return; }
+  if(state.cmp.length>=3){ toast("最多对比 3 所学校，先移除一所吧"); return; }
+  state.cmp.push(u); renderCompare();
+}
+function removeCmp(u){ state.cmp=state.cmp.filter(function(x){return x!==u;}); renderCompare(); renderCards(); }
+$("cmpClear").onclick=function(){ state.cmp=[]; renderCompare(); renderCards(); };
+
+var input=$("cmpInput"), drop=$("cmpDrop");
+input.addEventListener("input", function(){
+  var q=this.value.trim().toLowerCase();
+  if(!q){ drop.style.display="none"; return; }
+  var hits=SCHOOLS.filter(function(s){ return s.name.toLowerCase().indexOf(q)>=0 || (s.city||"").toLowerCase().indexOf(q)>=0; }).slice(0,8);
+  if(!hits.length){ drop.innerHTML='<button disabled><span>未找到匹配院校</span></button>'; }
+  else drop.innerHTML=hits.map(function(s){ return '<button type="button" data-add="'+s.u+'"><b>'+s.name+'</b><span>'+(s.city||"")+' · '+(STATE_ZH[s.st]||s.st)+' · 录取率 '+pct(s.adm)+'</span></button>'; }).join("");
+  drop.style.display="block";
 });
-$("sortBy").addEventListener("change", function(){ state.sort = this.value; renderCards(); });
-$("fltBudget").addEventListener("change", function(){ state.fltBudget = this.checked; renderCards(); });
-$("fltMajor").addEventListener("change", function(){ state.fltMajor = this.checked; renderCards(); });
-$("clearFilterBtn").addEventListener("click", function(){
-  state.tab = "all"; state.fltBudget = false; state.fltMajor = false;
-  $("fltBudget").checked = false; $("fltMajor").checked = false;
-  Array.prototype.forEach.call($("tierTabs").querySelectorAll("button"), function(b){
-    b.classList.toggle("on", b.dataset.tab === "all");
-  });
-  renderCards();
+drop.addEventListener("click", function(e){
+  var b=e.target.closest("button[data-add]"); if(!b)return;
+  addCmp(b.getAttribute("data-add")); input.value=""; drop.style.display="none"; renderCards();
 });
+document.addEventListener("click", function(e){ if(!e.target.closest(".cmp-search")) drop.style.display="none"; });
+
+function topMajors(s, n){
+  var arr=Object.keys(s.m).map(function(p){return [p,s.m[p]];}).filter(function(a){return a[1]!=null;});
+  arr.sort(function(a,b){return b[1]-a[1];});
+  return arr.slice(0,n);
+}
+function renderCompare(){
+  var slots=$("cmpSlots"), body=$("cmpBody");
+  if(!state.cmp.length){ slots.innerHTML=""; body.innerHTML='<div class="cmp-hint">从诊断结果点「加入对比」，或在上方搜索学校，最多并排对比 3 所。</div>'; return; }
+  slots.innerHTML=state.cmp.map(function(u){ var s=byId[u];
+    return '<div class="slot"><div class="t">'+ctlZh(s.ctl)+'</div><div class="n">'+s.name+'</div><div class="m">'+(s.city||"—")+' · '+(STATE_ZH[s.st]||s.st)+'</div><button type="button" class="x" data-rm="'+u+'" title="移除">✕</button></div>'; }).join("");
+  var list=state.cmp.map(function(u){ return state.profile ? evaluate(byId[u],state.profile) : null; });
+  var schools=state.cmp.map(function(u){return byId[u];});
+  function bestIdx(get, mode){ // mode: max | min
+    var vals=list.map(function(x,i){ var v=get(x,schools[i]); return v==null?null:v; });
+    var bv=null,bi=-1;
+    vals.forEach(function(v,i){ if(v==null)return; if(bv==null || (mode==="max"?v>bv:v<bv)){bv=v;bi=i;} });
+    return bi;
+  }
+  var biEarn=bestIdx(function(x,s){return s.earn;},"max");
+  var biCost=bestIdx(function(x,s){return s.cost;},"min");
+  var biRoi=bestIdx(function(x){return x?x.roi10:null;},"max");
+  var biAdm=bestIdx(function(x,s){return s.adm;},"max");
+  var rows=[];
+  rows.push(["类型 / 位置"].concat(schools.map(function(s){return ctlZh(s.ctl)+' · '+(s.city||"—")+'（'+(STATE_ZH[s.st]||s.st)+'）';})));
+  rows.push(["整体录取率"].concat(schools.map(function(s,i){return pct(s.adm);})));
+  rows.push(["SAT 中位 50%"].concat(schools.map(function(s){return s.s25!=null?s.s25+"–"+s.s75:"官方未公布";})));
+  rows.push(["年总成本（国际生口径）"].concat(schools.map(function(s){return fmtMoney(s.cost);})));
+  rows.push(["平均净花费（助学金后）"].concat(schools.map(function(s){return fmtMoney(s.npt);})));
+  rows.push(["入学10年后薪资中位数"].concat(schools.map(function(s){return fmtMoney(s.earn)+"/年";})));
+  rows.push(["毕业负债中位数"].concat(schools.map(function(s){return fmtMoney(s.debt);})));
+  rows.push(["国际生占比"].concat(schools.map(function(s){return s.intl!=null?s.intl+"%":"—";})));
+  rows.push(["本科生规模"].concat(schools.map(function(s){return s.ugd?s.ugd.toLocaleString("en-US"):"—";})));
+  if(state.profile){
+    rows.push(["我的录取概率估算"].concat(list.map(function(x){return x.prob!=null?x.prob+"%（"+TIER_ZH[x.tier]+"）":"—";})));
+    rows.push(["四年总成本"].concat(list.map(function(x){return fmtMoney(x.cost4);})));
+    rows.push(["投资回收期"].concat(list.map(function(x){return x.payback!=null?x.payback.toFixed(1)+" 年":"—";})));
+    rows.push(["ROI 指数（10年）"].concat(list.map(function(x){return x.roi10!=null?x.roi10.toFixed(1)+"×":"—";})));
+    rows.push(["优势专业匹配"].concat(list.map(function(x){return x.majorHit?("是"+(x.majorEarn!=null?" · $"+x.majorEarn.toLocaleString("en-US")+"/年":"")):"—";})));
+  }
+  rows.push(["高收入本科专业 Top3"].concat(schools.map(function(s){
+    var t=topMajors(s,3);
+    return t.length? t.map(function(a){return (MAJOR_ZH[a[0]]||("CIP "+a[0]))+" $"+a[1].toLocaleString("en-US");}).join("、") : "—";
+  })));
+
+  var html='<div class="cmp-table-wrap"><table class="cmp"><thead><tr><th></th>'+
+    schools.map(function(s){return '<th>'+s.name+'<small>'+(s.city||"")+' · '+(STATE_ZH[s.st]||s.st)+'</small></th>';}).join("")+
+    '</tr></thead><tbody>';
+  // 行内最佳高亮：录取率最高、成本最低、薪资最高、ROI最高
+  var bestMap={ "整体录取率":biAdm, "年总成本（国际生口径）":biCost, "入学10年后薪资中位数":biEarn, "ROI 指数（10年）":biRoi };
+  rows.forEach(function(r){
+    html+='<tr><td class="rowlbl">'+r[0]+'</td>';
+    for(var i=1;i<r.length;i++){
+      var bi = bestMap[r[0]]===i-1 ? i-1 : -1;
+      html+='<td>'+(bi>=0?'<b class="best">'+r[i]+'</b>':r[i])+'</td>';
+    }
+    html+='</tr>';
+  });
+  html+='</tbody></table></div>';
+  if(!state.profile) html+='<p style="font-size:12px;color:var(--muted);margin-top:10px;">提示：先在上方提交申请档案，对比表将额外展示每所学校的录取概率、冲稳保分层与 ROI。</p>';
+  body.innerHTML=html;
+}
+$("cmpSlots").addEventListener("click", function(e){
+  var b=e.target.closest("button[data-rm]"); if(!b)return; removeCmp(b.getAttribute("data-rm"));
+});
+renderCompare();
 
 /* ================= 报告导出 ================= */
 $("exportBtn").addEventListener("click", function(){
   if(!state.profile) return;
-  var p = state.profile;
-  var groups = [["reach","冲 · Reach"],["match","稳 · Match"],["safe","保 · Safety"]];
-  var html = '<h1>美本选校诊断报告 — 冲稳保 · ROI</h1>' +
-    '<div class="meta">生成时间：' + new Date().toLocaleString("zh-CN") +
-    ' ｜ GPA ' + p.gpa.toFixed(2) + ' ｜ ' + p.testType + ' ' + p.testRaw +
-    '（SAT 等效 ' + p.sat + '） ｜ 意向专业：' + MAJORS[p.major] +
-    ' ｜ 年预算 ' + fmtMoney(p.budget) + '</div>';
+  var p=state.profile;
+  var groups=[["reach","冲 · Reach"],["match","稳 · Match"],["safe","保 · Safety"]];
+  var html='<h1>美本选校诊断报告 — 冲稳保 · ROI</h1>'+
+    '<div class="meta">生成时间：'+new Date().toLocaleString("zh-CN")+' ｜ 数据源：U.S. Dept. of Education College Scorecard（2026-06-10）<br>GPA '+p.gpa.toFixed(2)+' ｜ '+p.testType+' '+p.testRaw+'（SAT 等效 '+p.sat+'） ｜ 意向专业：'+MAJORS[p.major]+' ｜ 年预算 '+fmtMoney(p.budget)+'</div>';
+  if(state.cmp.length){
+    html+='<h2>重点对比（'+state.cmp.length+' 所）</h2><table><tr><th>院校</th><th>录取率</th><th>SAT中位</th><th>年总成本</th><th>净花费</th><th>10年薪资</th><th>回收期</th><th>ROI</th><th>我的概率</th></tr>';
+    state.cmp.forEach(function(u){ var x=evaluate(byId[u],p); var s=x.school;
+      html+='<tr><td>'+s.name+'</td><td>'+pct(s.adm)+'</td><td>'+(s.s25!=null?s.s25+'–'+s.s75:'—')+'</td><td>'+fmtMoney(s.cost)+'</td><td>'+fmtMoney(s.npt)+'</td><td>'+fmtMoney(s.earn)+'</td><td>'+(x.payback!=null?x.payback.toFixed(1)+' 年':'—')+'</td><td>'+(x.roi10!=null?x.roi10.toFixed(1)+'×':'—')+'</td><td>'+(x.prob!=null?x.prob+'%（'+TIER_ZH[x.tier]+'）':'—')+'</td></tr>'; });
+    html+='</table>';
+  }
   groups.forEach(function(g){
-    var rows = state.results.filter(function(x){ return x.tier === g[0]; })
-      .sort(function(a,b){ return b.roi10 - a.roi10; });
-    if(!rows.length) return;
-    html += '<h2>' + g[1] + '（' + rows.length + ' 所）</h2><table><tr>' +
-      '<th>院校</th><th>概率估算</th><th>年总花费</th><th>四年总成本</th><th>薪资中位数</th>' +
-      '<th>回收期</th><th>ROI指数</th><th>备注</th></tr>';
-    rows.forEach(function(x){
-      var notes = [];
-      if(x.majorHit) notes.push("优势专业");
-      if(x.overBudget) notes.push("超预算");
-      html += '<tr><td>' + x.school.zh + '（' + x.school.name + '）</td><td>' + x.prob + '%</td>' +
-        '<td>' + fmtMoney(x.school.cost) + '</td><td>' + fmtMoney(x.cost4) + '</td>' +
-        '<td>' + fmtMoney(x.school.earnings) + '</td><td>' + x.payback.toFixed(1) + ' 年</td>' +
-        '<td>' + x.roi10.toFixed(1) + '×</td><td>' + notes.join("，") + '</td></tr>';
-    });
-    html += '</table>';
+    var rs=state.results.filter(function(x){return x.tier===g[0];}).sort(function(a,b){return (b.roi10||0)-(a.roi10||0);});
+    if(!rs.length)return;
+    html+='<h2>'+g[1]+'（'+rs.length+' 所，按 ROI 排序）</h2><table><tr><th>院校</th><th>概率</th><th>年总成本</th><th>10年薪资</th><th>回收期</th><th>ROI</th><th>备注</th></tr>';
+    rs.slice(0,20).forEach(function(x){ var n=[]; if(x.majorHit)n.push("优势专业"); if(x.overBudget)n.push("超预算");
+      html+='<tr><td>'+x.school.name+'</td><td>'+x.prob+'%</td><td>'+fmtMoney(x.school.cost)+'</td><td>'+fmtMoney(x.school.earn)+'</td><td>'+x.payback.toFixed(1)+' 年</td><td>'+x.roi10.toFixed(1)+'×</td><td>'+n.join("，")+'</td></tr>'; });
+    html+='</table>';
   });
-  html += '<div class="foot">录取概率为启发式估算，数据为公开资料整理的参考样本（以各校官网与 College Scorecard 为准），仅供选校参考，不构成升学或投资建议。</div>';
-  $("printReport").innerHTML = html;
+  html+='<div class="foot">录取概率为启发式估算；成本/薪资为教育部官方口径（全额无资助保守算法）。仅供选校参考，不构成升学或投资建议。</div>';
+  $("printReport").innerHTML=html;
   window.print();
 });
 </script>
