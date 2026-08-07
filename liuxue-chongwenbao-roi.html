@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>冲稳保 · ROI — 美本选校诊断器</title>
+<style>
+  :root{
+    --navy:#0b1f3a; --navy2:#12305c; --ink:#1c2735; --muted:#5c6b7f;
+    --gold:#c9a227; --gold-soft:#f4e8c6; --line:#e3e8ef; --bg:#f5f7fa;
+    --reach:#d64545; --match:#2f6fd6; --safe:#1f9d61; --warn:#c76a15;
+    --card:#ffffff; --radius:14px;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{font-family:"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif; background:var(--bg); color:var(--ink); line-height:1.6;}
+  .wrap{max-width:1080px; margin:0 auto; padding:0 20px;}
+
+  /* ===== header ===== */
+  .site-header{position:sticky; top:0; z-index:50; background:rgba(11,31,58,.96); backdrop-filter:blur(6px); color:#fff;}
+  .site-header .wrap{display:flex; align-items:center; justify-content:space-between; height:60px;}
+  .logo{display:flex; align-items:center; gap:10px; font-weight:700; font-size:17px; letter-spacing:.5px;}
+  .logo .mark{width:30px; height:30px; border-radius:8px; background:linear-gradient(135deg,var(--gold),#e8c765); color:var(--navy); display:flex; align-items:center; justify-content:center; font-size:16px; font-weight:800;}
+  .logo small{font-weight:400; opacity:.7; margin-left:6px; font-size:12px;}
+  .nav-btns{display:flex; gap:8px;}
+  .nav-btns button{background:transparent; border:1px solid rgba(255,255,255,.35); color:#fff; padding:6px 14px; border-radius:8px; font-size:13px; cursor:pointer;}
+  .nav-btns button:hover{background:rgba(255,255,255,.12);}
+
+  /* ===== hero ===== */
+  .hero{background:linear-gradient(160deg,var(--navy) 0%,var(--navy2) 60%,#1a4180 100%); color:#fff; padding:64px 0 56px;}
+  .hero h1{font-size:34px; line-height:1.3; margin-bottom:14px;}
+  .hero h1 em{font-style:normal; color:var(--gold);}
+  .hero p.sub{max-width:640px; font-size:15px; opacity:.85; margin-bottom:24px;}
+  .chips{display:flex; flex-wrap:wrap; gap:10px; margin-bottom:28px;}
+  .chip{background:rgba(255,255,255,.1); border:1px solid rgba(255,255,255,.22); padding:6px 14px; border-radius:999px; font-size:13px;}
+  .cta{display:inline-block; background:linear-gradient(135deg,var(--gold),#e0b83f); color:var(--navy); font-weight:700; font-size:16px; padding:13px 34px; border:none; border-radius:10px; cursor:pointer; box-shadow:0 6px 18px rgba(201,162,39,.35);}
+  .cta:hover{transform:translateY(-1px); box-shadow:0 9px 22px rgba(201,162,39,.45);}
+  .hero .note{margin-top:18px; font-size:12px; opacity:.6;}
+
+  /* ===== sections ===== */
+  section{padding:52px 0 8px;}
+  .sec-title{font-size:24px; font-weight:700; margin-bottom:6px;}
+  .sec-sub{color:var(--muted); font-size:14px; margin-bottom:24px;}
+
+  /* ===== form ===== */
+  .form-card{background:var(--card); border:1px solid var(--line); border-radius:var(--radius); padding:28px; box-shadow:0 4px 20px rgba(16,35,61,.06);}
+  .form-grid{display:grid; grid-template-columns:1fr 1fr; gap:18px 26px;}
+  .field label{display:block; font-weight:600; font-size:14px; margin-bottom:6px;}
+  .field label span.req{color:var(--reach);}
+  .field .hint{font-size:12px; color:var(--muted); margin-top:4px;}
+  .field input[type=number], .field select{width:100%; padding:10px 12px; border:1px solid #ccd5e0; border-radius:9px; font-size:15px; background:#fbfcfe; color:var(--ink);}
+  .field input:focus, .field select:focus{outline:2px solid rgba(47,111,214,.35); border-color:var(--match);}
+  .seg{display:flex; gap:8px;}
+  .seg button{flex:1; padding:9px 0; border:1px solid #ccd5e0; background:#fbfcfe; border-radius:9px; font-size:14px; cursor:pointer; color:var(--muted);}
+  .seg button.on{border-color:var(--match); color:var(--match); background:#eef4fd; font-weight:600;}
+  .err{color:var(--reach); font-size:12px; margin-top:4px; display:none;}
+  .field.invalid input{border-color:var(--reach);}
+  .field.invalid .err{display:block;}
+  .form-actions{margin-top:24px; display:flex; align-items:center; gap:16px; flex-wrap:wrap;}
+  .btn-primary{background:var(--navy); color:#fff; border:none; padding:13px 32px; border-radius:10px; font-size:16px; font-weight:600; cursor:pointer;}
+  .btn-primary:hover{background:var(--navy2);}
+  .btn-ghost{background:transparent; border:1px solid #ccd5e0; color:var(--muted); padding:12px 20px; border-radius:10px; font-size:14px; cursor:pointer;}
+  .btn-ghost:hover{border-color:var(--muted); color:var(--ink);}
+  .restored-tip{font-size:13px; color:var(--safe); display:none;}
+
+  /* ===== results ===== */
+  #resultSection{display:none;}
+  .summary{display:grid; grid-template-columns:repeat(4,1fr); gap:14px; margin-bottom:22px;}
+  .stat{background:var(--card); border:1px solid var(--line); border-radius:var(--radius); padding:16px 18px;}
+  .stat .num{font-size:26px; font-weight:800; line-height:1.2;}
+  .stat .lbl{font-size:12px; color:var(--muted); margin-top:2px;}
+  .stat.reach .num{color:var(--reach);} .stat.match .num{color:var(--match);} .stat.safe .num{color:var(--safe);}
+  .toolbar{display:flex; flex-wrap:wrap; gap:12px; align-items:center; margin-bottom:18px; background:var(--card); border:1px solid var(--line); border-radius:var(--radius); padding:12px 16px;}
+  .tabs{display:flex; gap:6px;}
+  .tabs button{border:1px solid var(--line); background:#fff; padding:6px 14px; border-radius:999px; font-size:13px; cursor:pointer; color:var(--muted);}
+  .tabs button.on{background:var(--navy); color:#fff; border-color:var(--navy); font-weight:600;}
+  .toolbar select{padding:7px 10px; border:1px solid #ccd5e0; border-radius:8px; font-size:13px; background:#fff;}
+  .toolbar label.chk{display:flex; align-items:center; gap:6px; font-size:13px; color:var(--ink); cursor:pointer;}
+  .toolbar .spacer{flex:1;}
+  .btn-report{background:var(--gold); color:var(--navy); border:none; padding:8px 18px; border-radius:8px; font-size:13px; font-weight:700; cursor:pointer;}
+  .cards{display:grid; grid-template-columns:repeat(2,1fr); gap:16px;}
+  .school-card{background:var(--card); border:1px solid var(--line); border-radius:var(--radius); padding:18px 20px; display:flex; flex-direction:column; gap:10px;}
+  .sc-head{display:flex; align-items:flex-start; justify-content:space-between; gap:10px;}
+  .sc-name{font-size:17px; font-weight:700;}
+  .sc-name small{display:block; font-weight:400; color:var(--muted); font-size:12px; margin-top:2px;}
+  .tier-badge{flex-shrink:0; font-size:12px; font-weight:700; color:#fff; padding:4px 12px; border-radius:999px; white-space:nowrap;}
+  .tier-badge.reach{background:var(--reach);} .tier-badge.match{background:var(--match);} .tier-badge.safe{background:var(--safe);}
+  .prob-row{display:flex; align-items:center; gap:10px; font-size:12px; color:var(--muted);}
+  .prob-bar{flex:1; height:8px; background:#edf1f6; border-radius:99px; overflow:hidden;}
+  .prob-bar i{display:block; height:100%; border-radius:99px;}
+  .prob-val{font-weight:700; color:var(--ink); min-width:44px; text-align:right;}
+  .kv{display:grid; grid-template-columns:1fr 1fr; gap:6px 14px; font-size:13px;}
+  .kv div{display:flex; justify-content:space-between; border-bottom:1px dashed #eef1f5; padding-bottom:4px;}
+  .kv span{color:var(--muted);} .kv b{font-weight:600;}
+  .kv b.gold{color:#a3801a;}
+  .tags{display:flex; flex-wrap:wrap; gap:6px;}
+  .tag{font-size:11px; padding:3px 9px; border-radius:6px; background:#eef2f7; color:var(--muted);}
+  .tag.major{background:var(--gold-soft); color:#8a6d14; font-weight:600;}
+  .tag.over{background:#fdeee0; color:var(--warn);}
+  .empty{display:none; background:var(--card); border:1px dashed #c8d2df; border-radius:var(--radius); padding:40px; text-align:center; color:var(--muted);}
+  .empty button{margin-top:12px; background:var(--navy); color:#fff; border:none; padding:9px 22px; border-radius:8px; cursor:pointer;}
+
+  /* ===== method ===== */
+  .method-grid{display:grid; grid-template-columns:1fr 1fr; gap:16px;}
+  .m-card{background:var(--card); border:1px solid var(--line); border-radius:var(--radius); padding:22px;}
+  .m-card h3{font-size:16px; margin-bottom:10px;}
+  .m-card p, .m-card li{font-size:13px; color:var(--muted); line-height:1.8;}
+  .m-card ul{padding-left:18px;}
+  .formula{background:#0e2545; color:#dce7f5; border-radius:8px; padding:12px 14px; font-family:Consolas,monospace; font-size:12.5px; margin:8px 0; overflow-x:auto;}
+  .src-list a{color:var(--match); text-decoration:none; word-break:break-all;}
+  .roadmap{margin-top:16px; display:grid; grid-template-columns:repeat(3,1fr); gap:12px;}
+  .rm{background:#eef4fd; border-radius:10px; padding:14px; font-size:12.5px; color:var(--navy);}
+  .rm b{display:block; margin-bottom:4px; font-size:13px;}
+
+  footer{margin-top:56px; background:var(--navy); color:rgba(255,255,255,.75); padding:28px 0; font-size:12.5px;}
+  footer .wrap{display:flex; justify-content:space-between; gap:20px; flex-wrap:wrap;}
+
+  /* ===== print report ===== */
+  #printReport{display:none;}
+  @media print{
+    body > *:not(#printReport){display:none !important;}
+    #printReport{display:block !important; padding:24px; color:#000;}
+    #printReport h1{font-size:22px; margin-bottom:4px;}
+    #printReport .meta{font-size:12px; color:#555; margin-bottom:14px;}
+    #printReport table{width:100%; border-collapse:collapse; font-size:12px; margin-top:10px;}
+    #printReport th,#printReport td{border:1px solid #999; padding:5px 7px; text-align:left;}
+    #printReport th{background:#eee;}
+    #printReport h2{font-size:15px; margin:16px 0 6px;}
+    #printReport .foot{margin-top:16px; font-size:11px; color:#666;}
+  }
+
+  @media (max-width:760px){
+    .hero h1{font-size:26px;}
+    .form-grid,.cards,.method-grid{grid-template-columns:1fr;}
+    .summary{grid-template-columns:repeat(2,1fr);}
+    .roadmap{grid-template-columns:1fr;}
+    .toolbar{flex-direction:column; align-items:stretch;}
+    .toolbar .spacer{display:none;}
+  }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap">
+    <div class="logo"><span class="mark">稳</span>冲稳保 · ROI<small>美本选校诊断器 MVP</small></div>
+    <div class="nav-btns">
+      <button type="button" onclick="document.getElementById('formSection').scrollIntoView()">开始测评</button>
+      <button type="button" onclick="document.getElementById('methodSection').scrollIntoView()">算法与数据</button>
+    </div>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="wrap">
+    <h1>别只看排名，<em>算一算每一所大学的投资回报</em></h1>
+    <p class="sub">输入 GPA、标化成绩、意向专业和预算，一键生成「冲 / 稳 / 保」三档选校清单，附带每所学校的四年总成本、薪资中位数与投资回收期。</p>
+    <div class="chips">
+      <span class="chip">冲稳保智能分层</span>
+      <span class="chip">ROI 回收期测算</span>
+      <span class="chip">40 所 Top 院校参考数据集</span>
+      <span class="chip">一键导出诊断报告</span>
+    </div>
+    <button class="cta" type="button" onclick="document.getElementById('formSection').scrollIntoView()">免费开始测算</button>
+    <div class="note">当前版本使用公开资料整理的参考样本数据，正式数据管道（College Scorecard API / CDS）开发中。</div>
+  </div>
+</div>
+
+<main class="wrap">
+
+  <!-- ============ 档案输入 ============ -->
+  <section id="formSection">
+    <h2 class="sec-title">第一步 · 填写申请档案</h2>
+    <p class="sec-sub">你的信息只保存在当前浏览器本地，不会上传到任何服务器。</p>
+    <div class="form-card">
+      <form id="profileForm" novalidate>
+        <div class="form-grid">
+          <div class="field" id="f-gpa">
+            <label>GPA <span class="req">*</span></label>
+            <input type="number" id="gpa" step="0.01" min="2" max="4.5" placeholder="如 3.85">
+            <div class="hint">未加权 4.0 制；加权 GPA 最高可填 4.5</div>
+            <div class="err">请输入 2.00 – 4.50 之间的 GPA</div>
+          </div>
+          <div class="field" id="f-major">
+            <label>意向专业 <span class="req">*</span></label>
+            <select id="major">
+              <option value="">请选择专业方向</option>
+            </select>
+            <div class="hint">热门专业会引入竞争度折减因子</div>
+            <div class="err">请选择一个专业方向</div>
+          </div>
+          <div class="field" id="f-test">
+            <label>标化考试 <span class="req">*</span></label>
+            <div class="seg" style="margin-bottom:8px;">
+              <button type="button" id="segSat" class="on">SAT</button>
+              <button type="button" id="segAct">ACT</button>
+            </div>
+            <input type="number" id="testScore" placeholder="SAT 400 – 1600">
+            <div class="hint" id="testHint">SAT 总分 400 – 1600</div>
+            <div class="err" id="testErr">请输入有效的 SAT 分数（400 – 1600）</div>
+          </div>
+          <div class="field" id="f-budget">
+            <label>家庭年预算（美元）<span class="req">*</span></label>
+            <input type="number" id="budget" step="1000" min="20000" max="150000" placeholder="如 90000">
+            <div class="hint">指每年可承担的总花费（含学费与生活费）</div>
+            <div class="err">请输入 20,000 – 150,000 之间的年预算</div>
+          </div>
+        </div>
+        <div class="form-actions">
+          <button type="submit" class="btn-primary" data-primary-action>生成选校诊断</button>
+          <button type="button" class="btn-ghost" id="resetBtn">清空重来</button>
+          <span class="restored-tip" id="restoredTip">已恢复上次填写的档案，可直接生成。</span>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <!-- ============ 诊断结果 ============ -->
+  <section id="resultSection">
+    <h2 class="sec-title">第二步 · 你的选校诊断</h2>
+    <p class="sec-sub" id="resultSub"></p>
+
+    <div class="summary">
+      <div class="stat reach"><div class="num" id="cntReach">0</div><div class="lbl">冲 · Reach</div></div>
+      <div class="stat match"><div class="num" id="cntMatch">0</div><div class="lbl">稳 · Match</div></div>
+      <div class="stat safe"><div class="num" id="cntSafe">0</div><div class="lbl">保 · Safety</div></div>
+      <div class="stat"><div class="num" id="bestRoi" style="color:#a3801a;">–</div><div class="lbl" id="bestRoiLbl">最高 ROI 院校</div></div>
+    </div>
+
+    <div class="toolbar">
+      <div class="tabs" id="tierTabs">
+        <button data-tab="all" class="on">全部</button>
+        <button data-tab="reach">冲</button>
+        <button data-tab="match">稳</button>
+        <button data-tab="safe">保</button>
+      </div>
+      <select id="sortBy" title="排序方式">
+        <option value="roi">按 ROI 指数排序</option>
+        <option value="prob">按录取概率排序</option>
+        <option value="cost">按年成本从低到高</option>
+        <option value="earn">按薪资从高到低</option>
+        <option value="rank">按排名梯队排序</option>
+      </select>
+      <label class="chk"><input type="checkbox" id="fltBudget">只看预算内</label>
+      <label class="chk"><input type="checkbox" id="fltMajor">只看我的优势专业</label>
+      <div class="spacer"></div>
+      <button type="button" class="btn-report" id="exportBtn" data-primary-action>导出诊断报告</button>
+    </div>
+
+    <div class="cards" id="cardGrid"></div>
+    <div class="empty" id="emptyBox">
+      没有符合当前筛选条件的院校。
+      <br><button type="button" id="clearFilterBtn">重置筛选</button>
+    </div>
+  </section>
+
+  <!-- ============ 算法与数据 ============ -->
+  <section id="methodSection">
+    <h2 class="sec-title">算法说明与数据口径</h2>
+    <p class="sec-sub">透明的估算模型，比黑箱排名更值得信赖。</p>
+    <div class="method-grid">
+      <div class="m-card">
+        <h3>冲稳保匹配模型</h3>
+        <div class="formula">实力指数 = 0.6 × SAT适配度 + 0.4 × GPA系数<br>录取概率估算 = 国际生口径录取率 × (0.25 + 0.95 × 实力指数)<br>　　　　　　　× 专业竞争因子(热门专业 ×0.88) × 5</div>
+        <ul>
+          <li><b>SAT 适配度</b>：你的分数落在该校录取新生 SAT 中位 50% 区间的位置（低于 25 分位递减，高于 75 分位有加成）。</li>
+          <li><b>专业竞争因子</b>：当你选择的专业是该校优势/热门专业时，概率打 0.88 折。</li>
+          <li><b>分层规则</b>：概率 &lt;20% 为「冲」，20%–45% 为「稳」，&gt;45% 为「保」；总录取率 ≤6% 的超级选拔型院校一律归入「冲」。</li>
+          <li>ACT 成绩按官方对照关系换算为 SAT 等效分后参与计算。</li>
+        </ul>
+      </div>
+      <div class="m-card">
+        <h3>ROI 计算模型</h3>
+        <div class="formula">四年总成本 = 年度总花费 × 4（按全额、无资助的保守口径）<br>投资回收期 = 四年总成本 ÷ 毕业后年薪中位数<br>ROI 指数 = 毕业 10 年累计薪资 ÷ 四年总成本</div>
+        <ul>
+          <li>薪资取各校公开口径的毕业后薪资中位数（College Scorecard / PayScale / 校方就业报告，口径为毕业后 4–10 年不等，横向对比时请注意）。</li>
+          <li>未计入助学金、奖学金与学费增长，结果偏保守，适合做同口径横向比较。</li>
+          <li>ROI 指数含义：投入 1 美元学费，10 年职业生涯累计赚回多少美元。</li>
+        </ul>
+      </div>
+      <div class="m-card src-list">
+        <h3>数据来源（部分锚点）</h3>
+        <ul>
+          <li>哈佛 2026-27 总花费 $91,634 — Harvard Registrar</li>
+          <li>斯坦福 2026-27 学费 $67,731 + 食宿 $22,944 — Stanford Financial Aid / Stanford News</li>
+          <li>哥大 2026-27 总花费约 $97,930 — Columbia Admissions</li>
+          <li>NYU 文理学院 2025-26 总花费 $96,988 — NYU 官方公告</li>
+          <li>MIT 2029 届录取率 4.52%、SAT 中位 1520–1570 — MIT Admissions / Crimson</li>
+          <li>杜克 2029 届录取率 5.2%、SAT 1520–1570、国际生占比 14% — Duke Admissions</li>
+          <li>佐治亚理工薪资中位数 $120k — U.S. Dept. of Education College Scorecard</li>
+          <li>CMU 2025 届本科就业报告均薪 $116,900 — 校方就业报告</li>
+          <li>其余院校为基于公开区间的参考估算值，正式版将以 College Scorecard API 全量数据替换。</li>
+        </ul>
+      </div>
+      <div class="m-card">
+        <h3>版本路线</h3>
+        <div class="roadmap">
+          <div class="rm"><b>V1 · 当前</b>40 所 Top 院校参考样本 + 冲稳保/ROI 测算 + 报告导出</div>
+          <div class="rm"><b>V2 · 数据管道</b>接入 College Scorecard API、Common Data Set 解析、Open Doors 国际生数据</div>
+          <div class="rm"><b>V3 · 个性化</b>助学金精算、活动/文书背景评估、选校组合优化</div>
+        </div>
+        <p style="margin-top:10px;">本工具输出的录取概率为启发式估算，仅供选校参考，不构成录取承诺或升学建议。</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>冲稳保 · ROI — 美本选校诊断器 MVP<br>数据为公开资料整理的参考样本，以各校官网与 College Scorecard 为准。</div>
+    <div>仅供学习研究使用 · 不构成升学或投资建议</div>
+  </div>
+</footer>
+
+<!-- ============ 打印报告容器 ============ -->
+<div id="printReport"></div>
+
+<script>
+"use strict";
+/* ================= 数据集 =================
+   字段: [id, 英文名, 中文名, 梯队, 类型, 州代码, 总录取率%, 国际生口径录取率%,
+         SAT中位25%, SAT中位75%, 年度总花费$, 薪资中位数$, 优势专业]
+   口径: 录取率参考 Class of 2029/2030 公开数据; 花费为 2025-27 年总花费口径;
+   薪资为毕业后 4-10 年公开中位数口径(来源不一, 横向对比需注意)。 */
+var MAJORS = {
+  cs:"计算机科学", eng:"工程", biz:"商科/经济", math:"数学/统计",
+  bio:"生物/医学预科", phy:"物理", hum:"人文", soc:"社会科学"
+};
+var STATE_ZH = {MA:"马萨诸塞",CA:"加利福尼亚",CT:"康涅狄格",NJ:"新泽西",NY:"纽约",IL:"伊利诺伊",
+  NC:"北卡罗来纳",PA:"宾夕法尼亚",MD:"马里兰",NH:"新罕布什尔",RI:"罗德岛",TN:"田纳西",
+  TX:"得克萨斯",IN:"印第安纳",DC:"华盛顿特区",MO:"密苏里",MI:"密歇根",VA:"弗吉尼亚",
+  GA:"佐治亚",WA:"华盛顿州",OH:"俄亥俄"};
+var RAW = [
+  ["mit","Massachusetts Institute of Technology","麻省理工学院",2,"私立","MA",4.5,4.5,1520,1570,85710,131633,"cs,eng,math,phy"],
+  ["harvard","Harvard University","哈佛大学",3,"私立","MA",3.6,3.0,1500,1580,91634,136700,"cs,biz,math,bio,hum,soc"],
+  ["stanford","Stanford University","斯坦福大学",4,"私立","CA",3.9,3.5,1510,1570,96500,137000,"cs,eng,biz,phy"],
+  ["caltech","California Institute of Technology","加州理工学院",5,"私立","CA",3.0,3.0,1530,1580,92000,112166,"phy,math,eng,cs"],
+  ["yale","Yale University","耶鲁大学",6,"私立","CT",4.75,4.0,1500,1570,90000,96000,"hum,soc,biz,math"],
+  ["princeton","Princeton University","普林斯顿大学",7,"私立","NJ",4.5,4.0,1510,1570,89000,100000,"math,phy,biz,hum"],
+  ["columbia","Columbia University","哥伦比亚大学",8,"私立","NY",4.2,4.0,1510,1570,97930,105000,"biz,cs,hum,soc"],
+  ["uchicago","University of Chicago","芝加哥大学",9,"私立","IL",5.2,4.5,1510,1570,98301,105000,"biz,math,soc,phy"],
+  ["duke","Duke University","杜克大学",10,"私立","NC",5.2,4.5,1520,1570,88000,95000,"biz,bio,cs,soc"],
+  ["penn","University of Pennsylvania","宾夕法尼亚大学",11,"私立","PA",6.0,5.0,1500,1560,92000,103246,"biz,cs,eng"],
+  ["jhu","Johns Hopkins University","约翰霍普金斯大学",12,"私立","MD",7.0,6.0,1500,1560,90000,95000,"bio,cs,eng"],
+  ["northwestern","Northwestern University","西北大学",13,"私立","IL",7.0,6.0,1500,1560,93000,95000,"biz,hum,cs,soc"],
+  ["dartmouth","Dartmouth College","达特茅斯学院",14,"私立","NH",6.5,5.5,1470,1560,93000,92300,"biz,soc,hum"],
+  ["brown","Brown University","布朗大学",15,"私立","RI",5.65,5.0,1500,1560,91000,93000,"cs,hum,bio,soc"],
+  ["vanderbilt","Vanderbilt University","范德堡大学",16,"私立","TN",6.0,5.0,1510,1560,90000,93000,"biz,bio,hum"],
+  ["rice","Rice University","莱斯大学",17,"私立","TX",8.0,6.5,1500,1560,80000,95000,"cs,eng,phy,biz"],
+  ["cornell","Cornell University","康奈尔大学",18,"私立","NY",7.0,6.0,1470,1550,92000,105000,"cs,eng,bio,biz,hum"],
+  ["notredame","University of Notre Dame","圣母大学",19,"私立","IN",12.0,9.0,1450,1550,80000,95000,"biz,hum,soc"],
+  ["georgetown","Georgetown University","乔治城大学",20,"私立","DC",13.0,10.0,1430,1550,89000,100000,"soc,biz,hum"],
+  ["washu","Washington University in St. Louis","圣路易斯华盛顿大学",21,"私立","MO",12.0,9.0,1480,1550,89000,93000,"biz,bio,cs,soc"],
+  ["cmu","Carnegie Mellon University","卡内基梅隆大学",22,"私立","PA",11.0,8.0,1500,1560,88000,116900,"cs,eng,math,biz"],
+  ["berkeley","UC Berkeley","加州大学伯克利分校",23,"公立","CA",11.0,8.0,1310,1540,72000,105000,"cs,eng,math,phy,soc"],
+  ["ucla","UCLA","加州大学洛杉矶分校",24,"公立","CA",9.5,8.0,1290,1540,70000,90000,"cs,eng,bio,biz"],
+  ["umich","University of Michigan","密歇根大学安娜堡分校",25,"公立","MI",18.0,9.6,1350,1530,72000,95000,"cs,eng,biz"],
+  ["uva","University of Virginia","弗吉尼亚大学",26,"公立","VA",16.0,9.6,1400,1540,74000,95000,"biz,soc,hum"],
+  ["unc","UNC Chapel Hill","北卡罗来纳大学教堂山分校",27,"公立","NC",16.0,8.0,1400,1530,53000,85000,"biz,bio,hum,soc"],
+  ["usc","University of Southern California","南加州大学",28,"私立","CA",10.0,8.0,1450,1550,99139,95000,"cs,eng,biz,hum"],
+  ["nyu","New York University","纽约大学",29,"私立","NY",8.0,7.0,1450,1550,96988,85000,"biz,cs,hum,soc"],
+  ["tufts","Tufts University","塔夫茨大学",30,"私立","MA",10.0,8.0,1480,1550,90000,90000,"soc,hum,cs,bio"],
+  ["emory","Emory University","埃默里大学",31,"私立","GA",11.0,9.0,1440,1540,88000,85000,"bio,biz,hum"],
+  ["bc","Boston College","波士顿学院",32,"私立","MA",16.0,12.0,1430,1540,87000,90000,"biz,hum,soc"],
+  ["bu","Boston University","波士顿大学",33,"私立","MA",11.0,9.0,1350,1500,87000,82000,"biz,cs,eng,hum"],
+  ["gatech","Georgia Institute of Technology","佐治亚理工学院",34,"公立","GA",16.0,8.0,1380,1520,47000,120000,"cs,eng,math,biz"],
+  ["uiuc","UIUC","伊利诺伊大学香槟分校",35,"公立","IL",44.0,20.0,1320,1500,52000,95000,"cs,eng,math"],
+  ["uw","University of Washington","华盛顿大学西雅图分校",36,"公立","WA",43.0,22.0,1230,1470,55000,90000,"cs,eng,bio,math"],
+  ["purdue","Purdue University","普渡大学",37,"公立","IN",50.0,25.0,1210,1450,42000,95000,"cs,eng,math,phy"],
+  ["utaustin","UT Austin","得克萨斯大学奥斯汀分校",38,"公立","TX",29.0,12.0,1240,1490,58000,90000,"cs,eng,biz"],
+  ["ucsd","UC San Diego","加州大学圣迭戈分校",39,"公立","CA",28.0,18.0,1270,1480,68000,88000,"cs,eng,bio,phy"],
+  ["casewestern","Case Western Reserve University","凯斯西储大学",40,"私立","OH",28.0,18.0,1400,1520,85000,85000,"eng,bio,cs,phy"],
+  ["rochester","University of Rochester","罗切斯特大学",41,"私立","NY",36.0,25.0,1420,1530,87000,85000,"math,phy,biz,cs"]
+];
+var SCHOOLS = RAW.map(function(r){
+  return {id:r[0],name:r[1],zh:r[2],rank:r[3],type:r[4],state:r[5],rate:r[6],intlRate:r[7],
+          sat25:r[8],sat75:r[9],cost:r[10],earnings:r[11],majors:r[12].split(",")};
+});
+
+/* ================= ACT → SAT 换算 ================= */
+var ACT_MAP = {36:1600,35:1575,34:1545,33:1520,32:1490,31:1450,30:1400,29:1360,
+  28:1320,27:1280,26:1240,25:1200,24:1160,23:1120,22:1080,21:1050,20:1020};
+function actToSat(act){
+  if(ACT_MAP[act]) return ACT_MAP[act];
+  if(act < 20) return Math.max(400, act*45 + 120);
+  return 1600;
+}
+
+/* ================= 核心算法 ================= */
+function satFit(sat, s25, s75){
+  if(sat <= s25) return Math.max(0, 0.3 * (1 - (s25 - sat)/160));
+  if(sat >= s75) return Math.min(1, 0.9 + 0.1 * Math.min((sat - s75)/80, 1));
+  return 0.3 + 0.6 * (sat - s25) / (s75 - s25);
+}
+function evaluate(school, prof){
+  var gpaScore = Math.min(prof.gpa / 4.0, 1.0);
+  var strength = 0.6 * satFit(prof.sat, school.sat25, school.sat75) + 0.4 * gpaScore;
+  var majorHit = school.majors.indexOf(prof.major) >= 0;
+  var p = school.intlRate * (0.25 + 0.95 * strength) * (majorHit ? 0.88 : 1) * 5;
+  p = Math.max(1, Math.min(93, p));
+  var tier = p >= 45 ? "safe" : (p >= 20 ? "match" : "reach");
+  if(school.rate <= 6) tier = "reach";
+  return {
+    school: school,
+    prob: Math.round(p),
+    tier: tier,
+    majorHit: majorHit,
+    overBudget: school.cost > prof.budget,
+    cost4: school.cost * 4,
+    payback: (school.cost * 4) / school.earnings,
+    roi10: (school.earnings * 10) / (school.cost * 4)
+  };
+}
+
+/* ================= 状态 ================= */
+var state = {
+  testType: "SAT",
+  results: [],
+  tab: "all",
+  sort: "roi",
+  fltBudget: false,
+  fltMajor: false,
+  profile: null
+};
+var LS_KEY = "cwb-profile-v1";
+var TIER_ZH = {reach:"冲", match:"稳", safe:"保"};
+
+function $(id){ return document.getElementById(id); }
+function fmtMoney(n){ return "$" + Math.round(n).toLocaleString("en-US"); }
+
+/* ================= 表单 ================= */
+(function initMajorOptions(){
+  var sel = $("major");
+  Object.keys(MAJORS).forEach(function(k){
+    var o = document.createElement("option");
+    o.value = k; o.textContent = MAJORS[k];
+    sel.appendChild(o);
+  });
+})();
+$("segSat").addEventListener("click", function(){ setTestType("SAT"); });
+$("segAct").addEventListener("click", function(){ setTestType("ACT"); });
+function setTestType(t){
+  state.testType = t;
+  $("segSat").classList.toggle("on", t==="SAT");
+  $("segAct").classList.toggle("on", t==="ACT");
+  $("testScore").placeholder = t==="SAT" ? "SAT 400 – 1600" : "ACT 1 – 36";
+  $("testHint").textContent = t==="SAT" ? "SAT 总分 400 – 1600" : "ACT 综合分 1 – 36，将自动换算为 SAT 等效分";
+  $("testErr").textContent = t==="SAT" ? "请输入有效的 SAT 分数（400 – 1600）" : "请输入有效的 ACT 分数（1 – 36）";
+}
+function setInvalid(fid, bad){ $(fid).classList.toggle("invalid", bad); return !bad; }
+
+$("profileForm").addEventListener("submit", function(e){
+  e.preventDefault();
+  var ok = true;
+  var gpa = parseFloat($("gpa").value);
+  ok = setInvalid("f-gpa", !(gpa >= 2 && gpa <= 4.5)) && ok;
+  var major = $("major").value;
+  ok = setInvalid("f-major", !major) && ok;
+  var raw = parseFloat($("testScore").value);
+  var testOk = state.testType === "SAT" ? (raw >= 400 && raw <= 1600) : (raw >= 1 && raw <= 36);
+  ok = setInvalid("f-test", !testOk) && ok;
+  var budget = parseFloat($("budget").value);
+  ok = setInvalid("f-budget", !(budget >= 20000 && budget <= 150000)) && ok;
+  if(!ok) return;
+
+  var sat = state.testType === "SAT" ? Math.round(raw) : actToSat(Math.round(raw));
+  var profile = {gpa:gpa, major:major, sat:sat, budget:budget,
+    testType:state.testType, testRaw:Math.round(raw)};
+  state.profile = profile;
+  try{ localStorage.setItem(LS_KEY, JSON.stringify(profile)); }catch(err){}
+  runDiagnosis(profile);
+});
+
+$("resetBtn").addEventListener("click", function(){
+  $("profileForm").reset();
+  try{ localStorage.removeItem(LS_KEY); }catch(err){}
+  $("restoredTip").style.display = "none";
+  ["f-gpa","f-major","f-test","f-budget"].forEach(function(id){ $(id).classList.remove("invalid"); });
+  $("resultSection").style.display = "none";
+  state.results = [];
+});
+
+/* 恢复上次档案 */
+(function restore(){
+  var saved = null;
+  try{ saved = JSON.parse(localStorage.getItem(LS_KEY) || "null"); }catch(err){}
+  if(!saved) return;
+  $("gpa").value = saved.gpa;
+  $("major").value = saved.major;
+  $("budget").value = saved.budget;
+  setTestType(saved.testType || "SAT");
+  $("testScore").value = saved.testRaw;
+  $("restoredTip").style.display = "inline";
+})();
+
+/* ================= 诊断与渲染 ================= */
+function runDiagnosis(profile){
+  state.results = SCHOOLS.map(function(s){ return evaluate(s, profile); });
+  $("resultSection").style.display = "block";
+  $("resultSub").textContent = "档案：GPA " + profile.gpa.toFixed(2) + " · " +
+    profile.testType + " " + profile.testRaw + "（SAT 等效 " + profile.sat + "） · " +
+    MAJORS[profile.major] + " · 年预算 " + fmtMoney(profile.budget);
+  var r=0,m=0,s=0;
+  state.results.forEach(function(x){ if(x.tier==="reach")r++; else if(x.tier==="match")m++; else s++; });
+  $("cntReach").textContent = r; $("cntMatch").textContent = m; $("cntSafe").textContent = s;
+  var best = state.results.slice().sort(function(a,b){ return b.roi10 - a.roi10; })[0];
+  $("bestRoi").textContent = best.roi10.toFixed(1) + "×";
+  $("bestRoiLbl").textContent = "最高 ROI：" + best.school.zh;
+  renderCards();
+  $("resultSection").scrollIntoView();
+}
+
+function currentView(){
+  var list = state.results.filter(function(x){
+    if(state.tab !== "all" && x.tier !== state.tab) return false;
+    if(state.fltBudget && x.overBudget) return false;
+    if(state.fltMajor && !x.majorHit) return false;
+    return true;
+  });
+  var sorters = {
+    roi:  function(a,b){ return b.roi10 - a.roi10; },
+    prob: function(a,b){ return b.prob - a.prob; },
+    cost: function(a,b){ return a.school.cost - b.school.cost; },
+    earn: function(a,b){ return b.school.earnings - a.school.earnings; },
+    rank: function(a,b){ return a.school.rank - b.school.rank || b.prob - a.prob; }
+  };
+  list.sort(sorters[state.sort]);
+  return list;
+}
+
+function cardHtml(x){
+  var s = x.school;
+  var barColor = x.tier==="reach" ? "var(--reach)" : (x.tier==="match" ? "var(--match)" : "var(--safe)");
+  var tags = '<span class="tag">' + s.type + ' · ' + (STATE_ZH[s.state]||s.state) + '</span>' +
+             '<span class="tag">录取率 ' + s.rate + '%</span>' +
+             '<span class="tag">SAT 中位 ' + s.sat25 + '–' + s.sat75 + '</span>';
+  if(x.majorHit) tags += '<span class="tag major">我的优势专业：' + MAJORS[state.profile.major] + '</span>';
+  if(x.overBudget) tags += '<span class="tag over">超预算 ' + fmtMoney(s.cost - state.profile.budget) + '/年</span>';
+  return '<div class="school-card">' +
+    '<div class="sc-head"><div class="sc-name">' + s.zh +
+      '<small>' + s.name + ' · 梯队 Top ' + s.rank + '</small></div>' +
+      '<span class="tier-badge ' + x.tier + '">' + TIER_ZH[x.tier] + ' · ' + x.prob + '%</span></div>' +
+    '<div class="prob-row"><span>录取概率估算</span><div class="prob-bar"><i style="width:' +
+      x.prob + '%;background:' + barColor + '"></i></div><span class="prob-val">' + x.prob + '%</span></div>' +
+    '<div class="kv">' +
+      '<div><span>年总花费</span><b>' + fmtMoney(s.cost) + '</b></div>' +
+      '<div><span>四年总成本</span><b>' + fmtMoney(x.cost4) + '</b></div>' +
+      '<div><span>薪资中位数</span><b>' + fmtMoney(s.earnings) + '/年</b></div>' +
+      '<div><span>投资回收期</span><b>' + x.payback.toFixed(1) + ' 年</b></div>' +
+      '<div><span>ROI 指数（10年）</span><b class="gold">' + x.roi10.toFixed(1) + '×</b></div>' +
+      '<div><span>你的 SAT 等效分</span><b>' + state.profile.sat + '</b></div>' +
+    '</div>' +
+    '<div class="tags">' + tags + '</div>' +
+  '</div>';
+}
+
+function renderCards(){
+  var list = currentView();
+  var grid = $("cardGrid");
+  grid.innerHTML = list.map(cardHtml).join("");
+  $("emptyBox").style.display = list.length ? "none" : "block";
+}
+
+$("tierTabs").addEventListener("click", function(e){
+  var btn = e.target.closest("button"); if(!btn) return;
+  state.tab = btn.dataset.tab;
+  Array.prototype.forEach.call(this.querySelectorAll("button"), function(b){
+    b.classList.toggle("on", b === btn);
+  });
+  renderCards();
+});
+$("sortBy").addEventListener("change", function(){ state.sort = this.value; renderCards(); });
+$("fltBudget").addEventListener("change", function(){ state.fltBudget = this.checked; renderCards(); });
+$("fltMajor").addEventListener("change", function(){ state.fltMajor = this.checked; renderCards(); });
+$("clearFilterBtn").addEventListener("click", function(){
+  state.tab = "all"; state.fltBudget = false; state.fltMajor = false;
+  $("fltBudget").checked = false; $("fltMajor").checked = false;
+  Array.prototype.forEach.call($("tierTabs").querySelectorAll("button"), function(b){
+    b.classList.toggle("on", b.dataset.tab === "all");
+  });
+  renderCards();
+});
+
+/* ================= 报告导出 ================= */
+$("exportBtn").addEventListener("click", function(){
+  if(!state.profile) return;
+  var p = state.profile;
+  var groups = [["reach","冲 · Reach"],["match","稳 · Match"],["safe","保 · Safety"]];
+  var html = '<h1>美本选校诊断报告 — 冲稳保 · ROI</h1>' +
+    '<div class="meta">生成时间：' + new Date().toLocaleString("zh-CN") +
+    ' ｜ GPA ' + p.gpa.toFixed(2) + ' ｜ ' + p.testType + ' ' + p.testRaw +
+    '（SAT 等效 ' + p.sat + '） ｜ 意向专业：' + MAJORS[p.major] +
+    ' ｜ 年预算 ' + fmtMoney(p.budget) + '</div>';
+  groups.forEach(function(g){
+    var rows = state.results.filter(function(x){ return x.tier === g[0]; })
+      .sort(function(a,b){ return b.roi10 - a.roi10; });
+    if(!rows.length) return;
+    html += '<h2>' + g[1] + '（' + rows.length + ' 所）</h2><table><tr>' +
+      '<th>院校</th><th>概率估算</th><th>年总花费</th><th>四年总成本</th><th>薪资中位数</th>' +
+      '<th>回收期</th><th>ROI指数</th><th>备注</th></tr>';
+    rows.forEach(function(x){
+      var notes = [];
+      if(x.majorHit) notes.push("优势专业");
+      if(x.overBudget) notes.push("超预算");
+      html += '<tr><td>' + x.school.zh + '（' + x.school.name + '）</td><td>' + x.prob + '%</td>' +
+        '<td>' + fmtMoney(x.school.cost) + '</td><td>' + fmtMoney(x.cost4) + '</td>' +
+        '<td>' + fmtMoney(x.school.earnings) + '</td><td>' + x.payback.toFixed(1) + ' 年</td>' +
+        '<td>' + x.roi10.toFixed(1) + '×</td><td>' + notes.join("，") + '</td></tr>';
+    });
+    html += '</table>';
+  });
+  html += '<div class="foot">录取概率为启发式估算，数据为公开资料整理的参考样本（以各校官网与 College Scorecard 为准），仅供选校参考，不构成升学或投资建议。</div>';
+  $("printReport").innerHTML = html;
+  window.print();
+});
+</script>
+</body>
+</html>
